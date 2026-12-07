@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de los novios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="../config.js"></script>
+<style>
+  :root{--paper:#f3f2ee;--card:#fbfaf7;--ink:#2b3324;--soft:#68705f;--line:#2b332424;--ok:#3d6b3a;--no:#9a4a3a;--wait:#a07a2a;
+        --display:"Cormorant SC",Georgia,serif;--ui:Inter,system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{font-family:var(--ui);font-size:15px;line-height:1.45;color:var(--ink);background:var(--paper)}
+  .wrap{max-width:980px;margin:0 auto;padding:22px 18px 60px}
+  h1{font-family:var(--display);font-weight:600;font-size:30px;letter-spacing:.02em}
+  h2{font-family:var(--display);font-weight:600;font-size:22px;margin:30px 0 12px}
+  .muted{color:var(--soft)}
+  button,.btn{font:inherit;font-weight:500;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:8px 14px;cursor:pointer;border-radius:6px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .ghost{background:transparent;color:var(--ink)}
+  .sm{padding:4px 9px;font-size:13px}
+  input[type=search],input[type=password]{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%}
+
+  /* login */
+  #login{max-width:340px;margin:16vh auto 0;text-align:center}
+  #login form{display:grid;gap:10px;margin-top:18px}
+  #loginMsg{color:var(--no);min-height:1.4em}
+
+  header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .card b{display:block;font-size:30px;font-weight:600;line-height:1.1}
+  .card span{font-size:13px;color:var(--soft)}
+  .bar{height:8px;border-radius:4px;background:#e4e2da;overflow:hidden;display:flex;margin-top:12px}
+  .bar i{display:block;height:100%}
+
+  .kitchen{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+  .kitchen .card b{font-size:24px}
+  .kitchen small{display:block;color:var(--soft);margin-top:4px}
+
+  .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .tools input{flex:1;min-width:180px}
+  .chip{font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 10px;border-radius:20px}
+  .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:600;background:#f7f6f1}
+  tr:last-child td{border-bottom:0}
+  .ppl div{margin:1px 0}
+  .st{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:10px;margin-left:6px}
+  .st.si{background:#3d6b3a1c;color:var(--ok)} .st.no{background:#9a4a3a1c;color:var(--no)} .st.wait{background:#a07a2a1c;color:var(--wait)}
+  .diet{font-size:13px;color:var(--soft);margin-left:4px}
+  .row-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .msgs{display:grid;gap:10px}
+  .msgs blockquote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:8px;padding:12px 14px;font-style:italic}
+  .msgs cite{display:block;font-style:normal;font-size:13px;color:var(--soft);margin-top:6px}
+  .empty{color:var(--soft);padding:10px 0}
+
+  @media (max-width:680px){
+    table,thead,tbody,tr,td{display:block} thead{display:none}
+    tr{border-bottom:1px solid var(--line)} td{border:0;padding:6px 12px} td:first-child{padding-top:12px;font-weight:600} td:last-child{padding-bottom:12px}
+  }
+  .demo{background:#2b3324;color:#fff;font-size:13px;padding:6px 10px;border-radius:6px;display:inline-block;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="login">
+    <h1 id="loginTitle">Panel de los novios</h1>
+    <p class="muted">Confirmaciones, invitados y mensajes.</p>
+    <form id="loginForm">
+      <input type="password" id="pass" placeholder="Contraseña" autocomplete="current-password" required>
+      <button type="submit">Entrar</button>
+      <p id="loginMsg" role="status"></p>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <header>
+      <div><h1 id="title"></h1><p class="muted" id="updated"></p></div>
+      <div class="actions">
+        <button class="ghost" id="refresh" type="button">↻ Actualizar</button>
+        <button class="ghost" id="csv" type="button">⬇ Descargar planilla</button>
+        <a class="btn ghost" id="playlist" target="_blank" rel="noopener" hidden>♫ Playlist</a>
+        <button class="ghost" id="logout" type="button">Salir</button>
+      </div>
+    </header>
+
+    <div class="cards" id="cards"></div>
+    <div class="bar" id="bar"></div>
+
+    <h2>Para la cocina</h2>
+    <p class="muted" style="margin:-6px 0 10px">Solo de los que confirmaron que vienen.</p>
+    <div class="kitchen" id="kitchen"></div>
+
+    <h2>Invitaciones</h2>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Buscar por nombre…">
+      <button class="chip on" data-f="todas" type="button">Todas</button>
+      <button class="chip" data-f="faltan" type="button">Faltan responder</button>
+      <button class="chip" data-f="respondieron" type="button">Respondieron</button>
+    </div>
+    <table>
+      <thead><tr><th>Grupo</th><th>Personas</th><th>Respondió</th><th>Link</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+
+    <h2>Mensajes para ustedes</h2>
+    <div class="msgs" id="msgs"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const C = window.CONFIG || {};
+  const $ = s => document.querySelector(s);
+  const el = (tag, attrs={}, ...kids) => { const e=document.createElement(tag); for(const k in attrs){ if(k==='text') e.textContent=attrs[k]; else e.setAttribute(k,attrs[k]); } kids.forEach(c=>e.append(c)); return e; };
+  const DEMO = !C.supabaseUrl || !C.supabaseKey;
+  const SITE = location.origin.startsWith('http') ? location.origin : 'https://TU-SITIO.vercel.app';
+  const couple = `${C.novia||''} & ${C.novio||''}`;
+  $('#loginTitle').textContent = `Panel de ${couple}`;
+  document.title = `Panel · ${couple}`;
+  if (C.spotifyPlaylistId){ const a=$('#playlist'); a.href=`https://open.spotify.com/playlist/${encodeURIComponent(C.spotifyPlaylistId)}`; a.hidden=false; }
+
+  let clave = null, data = null, filtro = 'todas';
+
+  const DEMO_DATA = {
+    invitaciones:[
+      {grupo:'Ale y Negro',codigo:'demo1',telefono:'099123456',mensaje:'¡Felicidades! Nos vemos en la pista.',respondido_en:new Date(Date.now()-864e5).toISOString()},
+      {grupo:'Familia Pérez',codigo:'demo2',telefono:null,mensaje:null,respondido_en:null},
+      {grupo:'Tía Rosa',codigo:'demo3',telefono:'098765432',mensaje:null,respondido_en:new Date(Date.now()-3*864e5).toISOString()}],
+    personas:[
+      {grupo:'Ale y Negro',nombre:'Alejandra Ripoll',apodo:'Ale',asiste:true,dieta:'Vegetariano/a'},
+      {grupo:'Ale y Negro',nombre:'Joaquín Domínguez',apodo:'Negro',asiste:true,dieta:'De todo'},
+      {grupo:'Familia Pérez',nombre:'Marta Pérez',apodo:'Marta',asiste:null},
+      {grupo:'Familia Pérez',nombre:'Luis Pérez',apodo:'Luis',asiste:null},
+      {grupo:'Tía Rosa',nombre:'Rosa Gómez',apodo:'Rosa',asiste:false}]};
+
+  async function load(pass){
+    if (DEMO){ await new Promise(r=>setTimeout(r,200)); return DEMO_DATA; }
+    const headers = {'Content-Type':'application/json', apikey:C.supabaseKey};
+    if (C.supabaseKey.startsWith('eyJ')) headers.Authorization = 'Bearer '+C.supabaseKey;
+    const r = await fetch(`${C.supabaseUrl.replace(/\/$/,'')}/rest/v1/rpc/panel_datos`,{method:'POST',headers,body:JSON.stringify({p_clave:pass})});
+    if (!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }
+
+  // ---------- login ----------
+  $('#loginForm').onsubmit = async e => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button'); btn.disabled = true; $('#loginMsg').textContent = '';
+    try{
+      const d = await load($('#pass').value);
+      if (!d){ $('#loginMsg').textContent = 'Contraseña incorrecta.'; return; }
+      clave = $('#pass').value; try{ sessionStorage.setItem('panel', clave); }catch(_){}
+      data = d; show();
+    }catch(err){ $('#loginMsg').textContent = 'No se pudo conectar. Probá de nuevo.'; }
+    finally{ btn.disabled = false; }
+  };
+  $('#logout').onclick = () => { try{ sessionStorage.removeItem('panel'); }catch(_){} location.reload(); };
+  $('#refresh').onclick = async () => { try{ data = await load(clave) || data; render(); }catch(_){} };
+
+  function show(){ $('#login').hidden = true; $('#app').hidden = false; $('#title').textContent = couple; render(); }
+
+  // ---------- helpers ----------
+  const dietaTxt = p => p.dieta==='Otra' ? (p.dieta_otra ? 'Otra: '+p.dieta_otra : 'Otra') : (p.dieta||'De todo');
+  const link = i => `${SITE}/?i=${i.codigo}`;
+  const fecha = s => s ? new Date(s).toLocaleDateString('es-UY',{day:'numeric',month:'short'}) : '';
+  const apodo = p => p.apodo || p.nombre.split(' ')[0];
+
+  function render(){
+    $('#updated').textContent = 'Actualizado ' + new Date().toLocaleString('es-UY',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    const P = data.personas, I = data.invitaciones;
+    const si = P.filter(p=>p.asiste===true).length, no = P.filter(p=>p.asiste===false).length, wait = P.length - si - no;
+    const resp = I.filter(i=>i.respondido_en).length;
+
+    $('#cards').replaceChildren(...[
+      [P.length,'Invitados'],[si,'Vienen'],[no,'No vienen'],[wait,'Sin responder'],[`${resp}/${I.length}`,'Invitaciones respondidas']
+    ].map(([n,t]) => el('div',{class:'card'}, el('b',{text:String(n)}), el('span',{text:t}))));
+    const pct = x => P.length ? (100*x/P.length)+'%' : '0';
+    $('#bar').innerHTML = `<i style="width:${pct(si)};background:var(--ok)"></i><i style="width:${pct(no)};background:var(--no)"></i><i style="width:${pct(wait)};background:#cfc9b8"></i>`;
+
+    // cocina
+    const groups = {};
+    P.filter(p=>p.asiste).forEach(p => (groups[dietaTxt(p)] ||= []).push(p.nombre));
+    const k = Object.entries(groups).sort((a,b)=>b[1].length-a[1].length);
+    $('#kitchen').replaceChildren(...(k.length ? k.map(([d,names]) => el('div',{class:'card'},
+      el('b',{text:String(names.length)}), el('span',{text:d}),
+      ...(d!=='De todo' ? [el('small',{text:names.join(', ')})] : []))) : [el('p',{class:'empty',text:'Todavía nadie confirmó.'})]));
+
+    // invitaciones
+    const q = $('#q').value.trim().toLowerCase();
+    const rows = I.filter(i => filtro==='todas' || (filtro==='faltan' ? !i.respondido_en : !!i.respondido_en))
+      .filter(i => !q || i.grupo.toLowerCase().includes(q) || P.some(p=>p.grupo===i.grupo && p.nombre.toLowerCase().includes(q)));
+    $('#rows').replaceChildren(...(rows.length ? rows.map(i => {
+      const ppl = el('td',{class:'ppl'});
+      P.filter(p=>p.grupo===i.grupo).forEach(p => {
+        const d = el('div',{}, document.createTextNode(p.nombre));
+        d.append(el('span',{class:'st '+(p.asiste===true?'si':p.asiste===false?'no':'wait'),text:p.asiste===true?'Viene':p.asiste===false?'No viene':'Sin responder'}));
+        if (p.asiste && dietaTxt(p)!=='De todo') d.append(el('span',{class:'diet',text:'· '+dietaTxt(p)}));
+        ppl.append(d);
+      });
+      const copy = el('button',{class:'ghost sm',type:'button',text:'Copiar'});
+      copy.onclick = () => navigator.clipboard?.writeText(link(i)).then(()=>{copy.textContent='Copiado';setTimeout(()=>copy.textContent='Copiar',1400)});
+      const nombres = P.filter(p=>p.grupo===i.grupo).map(apodo);
+      const saludo = nombres.length>1 ? nombres.slice(0,-1).join(', ')+' y '+nombres.at(-1) : (nombres[0]||'');
+      const texto = `¡Hola ${saludo}! Nos casamos y queremos que estén. Acá está la invitación para confirmar: ${link(i)}`;
+      const tel = (i.telefono||'').replace(/\D/g,'').replace(/^0/,'598');
+      const wa = el('a',{class:'btn ghost sm',target:'_blank',rel:'noopener',href:`https://wa.me/${tel}?text=${encodeURIComponent(texto)}`,text:'WhatsApp'});
+      return el('tr',{}, el('td',{text:i.grupo}), ppl,
+        el('td',{text: i.respondido_en ? fecha(i.respondido_en) : '—'}),
+        el('td',{}, el('div',{class:'row-actions'}, copy, wa)));
+    }) : [el('tr',{}, el('td',{colspan:'4',class:'empty',text:'No hay invitaciones para mostrar.'}))]));
+
+    // mensajes
+    const m = I.filter(i=>i.mensaje);
+    $('#msgs').replaceChildren(...(m.length ? m.map(i => el('blockquote',{}, document.createTextNode(i.mensaje), el('cite',{text:'— '+i.grupo})))
+      : [el('p',{class:'empty',text:'Todavía no hay mensajes.'})]));
+  }
+
+  $('#q').oninput = () => data && render();
+  document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x===c)); filtro = c.dataset.f; render();
+  });
+
+  // ---------- planilla (CSV que abre Excel) ----------
+  $('#csv').onclick = () => {
+    const I = Object.fromEntries(data.invitaciones.map(i=>[i.grupo,i]));
+    const head = ['Grupo','Nombre','Apodo','Asiste','Comida','Respondió','Teléfono','Link','Mensaje del grupo'];
+    const lines = data.personas.map(p => { const i = I[p.grupo]||{}; return [
+      p.grupo, p.nombre, p.apodo||'', p.asiste===true?'Sí':p.asiste===false?'No':'Sin responder',
+      p.asiste ? dietaTxt(p) : '', i.respondido_en ? new Date(i.respondido_en).toLocaleString('es-UY') : '',
+      i.telefono||'', i.codigo ? link(i) : '', i.mensaje||'' ]; });
+    const esc = v => { v = String(v); if (/^[=+\-@]/.test(v)) v = "'"+v; return /[;"\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
+    const csv = '﻿' + [head, ...lines].map(r => r.map(esc).join(';')).join('\r\n');
+    const a = el('a',{href:URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),download:`invitados-${new Date().toISOString().slice(0,10)}.csv`});
+    document.body.append(a); a.click(); a.remove();
+  };
+
+  // ---------- inicio ----------
+  if (DEMO) $('#loginForm').after(el('p',{class:'demo',text:'Modo demo: cualquier contraseña entra'}));
+  let saved = null; try{ saved = sessionStorage.getItem('panel'); }catch(_){}
+  if (saved){ $('#pass').value = saved; $('#loginForm').requestSubmit(); }
+})();
+</script>
+</body>
+</html>

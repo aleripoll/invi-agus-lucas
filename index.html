@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Nos casamos!</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="¡Nos casamos!">
+<meta property="og:description" content="Queremos compartir este día con vos. Confirmá tu asistencia acá.">
+<meta property="og:image" content="img/foto2.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+  :root{
+    --paper:#f3f2ee; --card:#faf9f6; --ink:#2b3324; --ink-soft:#5b6352; --line:#2b332433;
+    --display:"Cormorant SC", Georgia, serif; --body:"Cormorant Garamond", Georgia, serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body); color:var(--ink); font-size:19px; line-height:1.5;
+    background-color:var(--paper);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.4 0 0 0 0 0.38 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    -webkit-font-smoothing:antialiased;
+  }
+  main{max-width:560px;margin:0 auto;padding:0 22px 40px;position:relative;overflow:hidden}
+  section{padding:46px 0;text-align:center;position:relative}
+  section + section{border-top:1px solid var(--line)}
+  h2{font-family:var(--display);font-weight:500;font-size:30px;letter-spacing:.04em;margin-bottom:14px}
+  .eyebrow{font-family:var(--display);font-size:15px;letter-spacing:.22em;color:var(--ink-soft)}
+  p.small{font-size:17px;color:var(--ink-soft)}
+  a{color:inherit}
+
+  /* ---------- portada ---------- */
+  .hero{padding-top:70px;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .hero .kicker{font-family:var(--display);font-size:30px;letter-spacing:.03em}
+  .names{font-family:var(--display);font-weight:500;line-height:.95;margin:18px 0 16px;font-size:clamp(58px,17vw,92px);letter-spacing:.02em}
+  .names .amp{display:block;font-family:var(--body);font-style:italic;font-weight:400;font-size:.55em;margin:6px 0}
+  .date{font-family:var(--display);font-size:22px;letter-spacing:.08em}
+  .place{font-family:var(--display);font-size:20px;letter-spacing:.05em;color:var(--ink-soft);margin-top:4px}
+
+  .polaroids{position:relative;width:100%;max-width:380px;height:310px;margin:30px auto 18px}
+  .polaroid{position:absolute;width:62%;background:var(--card);padding:9px 9px 34px;box-shadow:0 6px 18px #2b332422,0 1px 3px #2b332422}
+  .polaroid img{display:block;width:100%;aspect-ratio:1.12;object-fit:cover}
+  .polaroid:nth-child(1){left:0;top:18px;transform:rotate(-6deg)}
+  .polaroid:nth-child(2){left:19%;top:0;transform:rotate(3deg);z-index:2}
+  .polaroid:nth-child(3){right:0;top:40px;transform:rotate(8deg)}
+
+  .doodle{position:absolute;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85;pointer-events:none}
+  .d-rings{top:14px;left:-6px;width:96px}
+  .d-disco{top:0;right:2px;width:78px}
+  .d-glasses{top:205px;left:-10px;width:60px}
+  .d-cake{top:215px;right:-6px;width:58px}
+
+  .countdown{display:flex;gap:10px;justify-content:center;margin-top:0}
+  .countdown div{min-width:66px;padding:10px 6px;border:1px solid var(--line);background:#faf9f680}
+  .countdown b{display:block;font-family:var(--display);font-weight:500;font-size:30px;line-height:1}
+  .countdown span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+
+  .btn{display:inline-block;margin-top:26px;font-family:var(--display);font-size:17px;letter-spacing:.18em;
+       color:var(--paper);background:var(--ink);border:1px solid var(--ink);padding:14px 26px;text-decoration:none;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn:disabled{opacity:.5;cursor:default}
+
+  /* ---------- bloques ---------- */
+  .venue + .venue{margin-top:34px}
+  .venue h3{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:.24em;color:var(--ink-soft)}
+  .venue .name{font-family:var(--display);font-size:28px;margin:4px 0 2px}
+  .venue .btn{margin-top:14px;padding:10px 20px;font-size:15px}
+  .icon{width:46px;height:46px;margin:0 auto 10px;display:block}
+  .gift{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0;font-size:18px}
+  .copy{font-family:var(--display);font-size:13px;letter-spacing:.14em;background:none;border:1px solid var(--line);padding:3px 9px;cursor:pointer;color:var(--ink)}
+
+  /* ---------- confirmación ---------- */
+  #rsvp .hello{font-family:var(--display);font-size:30px;margin-bottom:4px}
+  form{text-align:left;margin-top:26px;display:grid;gap:22px}
+  .person{border:1px solid var(--line);background:#faf9f6aa;padding:20px 18px 22px;display:grid;gap:16px}
+  .person .count{font-family:var(--display);font-size:13px;letter-spacing:.24em;color:var(--ink-soft)}
+  .person .full{font-family:var(--display);font-weight:600;font-size:26px;line-height:1.1;margin-top:-10px}
+  label.q,.q{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:.03em;display:block;margin-bottom:8px}
+  .hint{font-size:16px;color:var(--ink-soft);margin:-6px 0 10px}
+  .opts{display:grid;gap:10px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  .opts.two .wide{grid-column:1/-1}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;pointer-events:none}
+  .opt label{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:12px 14px;cursor:pointer;font-size:18px;background:#faf9f6cc;transition:border-color .15s,background .15s}
+  .opt label::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink-soft);box-shadow:inset 0 0 0 4px #faf9f6;transition:background .15s}
+  .opt input:checked + label{border:1.5px solid var(--ink);background:#e9e7df}
+  .opt input:checked + label::before{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 4px #e9e7df}
+  .opt input:focus-visible + label{outline:2px solid var(--ink);outline-offset:2px}
+  input[type=text],textarea{width:100%;font:inherit;font-size:18px;color:var(--ink);background:#faf9f6cc;border:1px solid var(--line);padding:10px 12px;border-radius:0}
+  textarea{min-height:84px;resize:vertical}
+  [hidden]{display:none!important}
+  .extra{border-top:1px solid var(--line);padding-top:22px;display:grid;gap:18px}
+  .spotify{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:17px;text-decoration:underline;text-underline-offset:3px}
+  form .btn{justify-self:center;margin-top:0}
+  .msg{min-height:1.4em;color:#8a3a2a;font-size:17px;text-align:center}
+  .done .big{font-family:var(--display);font-size:28px;margin-bottom:12px}
+  .summary{list-style:none;margin:0 auto 10px;max-width:360px;text-align:left}
+  .summary li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:18px}
+  .summary li span:last-child{color:var(--ink-soft)}
+
+  /* ---------- cronograma ---------- */
+  .route{margin:8px 0 0}
+  .route svg{display:block;width:100%;height:auto;overflow:visible}
+  .route .trail{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:1 6;stroke-linecap:round;opacity:.75}
+  .route .ico{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .route .dot{fill:var(--ink)}
+  .route .end{fill:none;stroke:var(--ink);stroke-width:1.5}
+  .stops{display:grid;gap:6px;margin-top:2px}
+  .stops .h{font-family:var(--display);font-size:26px;line-height:1;font-weight:500}
+  .stops .t{font-family:var(--display);font-size:13px;letter-spacing:.2em;margin-top:5px}
+  .stops .x{font-size:15px;line-height:1.3;color:var(--ink-soft);font-style:italic;margin-top:4px}
+
+  /* ---------- música ---------- */
+  .search{position:relative;max-width:440px;margin:22px auto 0;text-align:left}
+  .search input{padding-left:40px}
+  .search svg{position:absolute;left:12px;top:13px;width:18px;height:18px;stroke:var(--ink-soft);fill:none;stroke-width:2}
+  .results{list-style:none;margin-top:8px;border:1px solid var(--line);background:#faf9f6}
+  .results:empty{display:none}
+  .results li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-bottom:1px solid var(--line)}
+  .results li:last-child{border-bottom:0}
+  .results img,.results .ph{width:44px;height:44px;object-fit:cover;flex:none;background:#e9e7df}
+  .results .info{flex:1;min-width:0;line-height:1.25}
+  .results .info b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .results .info span{font-size:15px;color:var(--ink-soft);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .results button{font-family:var(--display);font-size:13px;letter-spacing:.12em;border:1px solid var(--ink);background:none;color:var(--ink);padding:6px 10px;cursor:pointer;flex:none}
+  .results button.ok{background:var(--ink);color:var(--paper)}
+  .results button:disabled{cursor:default}
+  .song-status{min-height:1.4em;font-size:16px;color:var(--ink-soft);margin-top:8px;text-align:center}
+  .player{margin-top:22px}
+  .player iframe{width:100%;height:380px;border:0;border-radius:12px;display:block}
+
+  footer{text-align:center;padding:40px 0 20px}
+  footer .quote{font-style:italic;font-size:20px;max-width:420px;margin:0 auto 6px}
+  footer .sig{font-family:var(--display);letter-spacing:.2em;font-size:14px;color:var(--ink-soft);margin-top:22px}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+  .demo-badge{position:fixed;bottom:10px;left:10px;font:13px/1.2 system-ui,sans-serif;background:#2b3324;color:#fff;padding:6px 10px;opacity:.75;z-index:9}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- PORTADA -->
+  <section class="hero">
+    <svg class="doodle d-rings" viewBox="0 0 100 80"><ellipse cx="38" cy="38" rx="28" ry="20" transform="rotate(-18 38 38)"/><ellipse cx="38" cy="38" rx="21" ry="13" transform="rotate(-18 38 38)"/><ellipse cx="62" cy="46" rx="26" ry="19" transform="rotate(22 62 46)"/><ellipse cx="62" cy="46" rx="19" ry="12" transform="rotate(22 62 46)"/><path d="M34 22c-1-2 2-3 3-1 1-2 4-1 3 1l-3 3z"/></svg>
+    <svg class="doodle d-disco" viewBox="0 0 80 100"><path d="M40 0v22"/><circle cx="40" cy="56" r="30"/><path d="M10 56h60M14 41h52M14 71h52M23 31h34M23 81h34"/><path d="M40 26c-12 8-12 52 0 60M40 26c12 8 12 52 0 60M40 26c-24 8-24 52 0 60M40 26c24 8 24 52 0 60"/><path d="M72 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>
+    <svg class="doodle d-glasses" viewBox="0 0 90 100"><path d="M18 14l20 6-6 26c-2 8-14 6-15-2z"/><path d="M26 46l-6 30M12 74l16 4"/><path d="M58 18l18-8 8 25c2 8-9 13-13 6z"/><path d="M71 41l9 28M70 72l15-6"/><path d="M45 8l2-6M52 12l5-4M40 6l-3-5"/><circle cx="34" cy="28" r="1.4"/><circle cx="72" cy="24" r="1.4"/></svg>
+    <svg class="doodle d-cake" viewBox="0 0 80 100"><path d="M40 4c-3 4-3 8 0 9 3-1 3-5 0-9zM40 13v12"/><rect x="24" y="25" width="32" height="18" rx="2"/><rect x="14" y="43" width="52" height="22" rx="2"/><rect x="4" y="65" width="72" height="26" rx="2"/><path d="M24 33c4 3 8-3 12 0s8-3 12 0 8-3 8-3M14 52c5 4 9-3 14 0s9-3 14 0 9-3 14 0 10-3 10-3M4 76c6 4 11-3 17 0s11-3 17 0 11-3 17 0 11-3 21-3"/></svg>
+
+    <p class="kicker reveal">¡Nos casamos!</p>
+    <h1 class="names reveal"><span id="n1"></span><span class="amp">&amp;</span><span id="n2"></span></h1>
+    <p class="date reveal" id="dateText"></p>
+    <p class="place reveal" id="heroPlace"></p>
+
+    <div class="polaroids reveal" aria-hidden="true">
+      <div class="polaroid"><img src="img/foto1.jpg" alt=""></div>
+      <div class="polaroid"><img src="img/foto2.jpg" alt=""></div>
+      <div class="polaroid"><img src="img/foto3.jpg" alt=""></div>
+    </div>
+
+    <div class="countdown reveal" id="countdown" aria-label="Cuenta regresiva">
+      <div><b id="cd-d">–</b><span>días</span></div>
+      <div><b id="cd-h">–</b><span>horas</span></div>
+      <div><b id="cd-m">–</b><span>min</span></div>
+    </div>
+    <a class="btn reveal" href="#rsvp" id="heroCta">Confirmar asistencia</a>
+  </section>
+
+  <!-- LUGARES -->
+  <section id="lugares" class="reveal">
+    <svg class="icon doodle" style="position:static" viewBox="0 0 48 48"><path d="M24 44s14-13 14-25a14 14 0 1 0-28 0c0 12 14 25 14 25z"/><circle cx="24" cy="19" r="5"/></svg>
+    <div id="venues"></div>
+  </section>
+
+  <!-- CRONOGRAMA -->
+  <section id="cronograma" class="reveal">
+    <p class="eyebrow">EL DÍA</p>
+    <h2>Cronograma</h2>
+    <div class="route" id="route"></div>
+  </section>
+
+  <!-- VESTIMENTA -->
+  <section id="dress" class="reveal">
+    <svg class="icon doodle" style="position:static" viewBox="0 0 48 48"><path d="M17 5l7 7 7-7M17 5l-9 6 4 9 5-3v26h14V17l5 3 4-9-9-6"/></svg>
+    <h2>Vestimenta</h2>
+    <p id="dressText"></p>
+  </section>
+
+  <!-- REGALOS -->
+  <section id="gifts" class="reveal">
+    <svg class="icon doodle" style="position:static" viewBox="0 0 48 48"><rect x="7" y="18" width="34" height="24"/><rect x="5" y="12" width="38" height="7"/><path d="M24 12v30M24 12c-4-8-14-8-12-2 1 3 8 2 12 2zM24 12c4-8 14-8 12-2-1 3-8 2-12 2z"/></svg>
+    <h2>Si querés regalarnos</h2>
+    <p class="small">Lo más importante es que estés. Si además querés hacernos un regalo:</p>
+    <div id="giftList" style="margin-top:14px"></div>
+  </section>
+
+  <!-- MÚSICA -->
+  <section id="musica" class="reveal">
+    <svg class="icon doodle" style="position:static" viewBox="0 0 48 48"><path d="M18 36V10l22-5v26"/><circle cx="13" cy="36" r="5"/><circle cx="35" cy="31" r="5"/><path d="M18 17l22-5"/></svg>
+    <p class="eyebrow">LA FIESTA</p>
+    <h2>Pedí una canción</h2>
+    <p class="small">Ayudanos a armar la playlist. ¿Qué tema no puede faltar?</p>
+    <div class="search" id="songSearch" hidden>
+      <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg>
+      <input type="text" id="songQ" autocomplete="off" placeholder="Buscá por tema o artista…" aria-label="Buscá la canción">
+      <ul class="results" id="songResults"></ul>
+      <p class="song-status" id="songStatus" role="status"></p>
+    </div>
+    <div id="songFallback"></div>
+    <div class="player" id="player"></div>
+  </section>
+
+  <!-- CONFIRMACIÓN -->
+  <section id="rsvp" class="reveal">
+    <div id="rsvpBox"><p class="small">Cargando…</p></div>
+  </section>
+
+  <footer class="reveal">
+    <p class="quote" id="quote"></p>
+    <p class="eyebrow" id="quoteAuthor"></p>
+    <p class="sig" id="sig"></p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  const C = window.CONFIG || {};
+  const $ = s => document.querySelector(s);
+  const el = (tag, attrs={}, ...kids) => { const e=document.createElement(tag); for(const k in attrs){ if(k==='text') e.textContent=attrs[k]; else e.setAttribute(k,attrs[k]); } kids.forEach(c=>e.append(c)); return e; };
+  const DEMO = !C.supabaseUrl || !C.supabaseKey;
+  const code = (new URLSearchParams(location.search).get('i') || '').trim().slice(0,40);
+
+  // ---------- contenido estático ----------
+  $('#n1').textContent = C.novia; $('#n2').textContent = C.novio;
+  document.title = `${C.novia} & ${C.novio} · ¡Nos casamos!`;
+  $('#dateText').textContent = C.fechaTexto;
+  $('#heroPlace').textContent = `${C.fiesta.hora.replace(' h',' hs')} · ${C.fiesta.lugar}`;
+  $('#dressText').textContent = C.vestimenta;
+  $('#sig').textContent = `${C.novia} & ${C.novio} · ${C.fechaTexto}`;
+  if (C.frase){ $('#quote').textContent = `«${C.frase}»`; $('#quoteAuthor').textContent = C.fraseAutor||''; }
+
+  const venues = $('#venues');
+  [C.ceremonia, C.fiesta].filter(Boolean).forEach(v => {
+    const d = el('div',{class:'venue'},
+      el('h3',{text:(v.titulo||'').toUpperCase()}),
+      el('p',{class:'name',text:v.lugar}));
+    if (v.direccion) d.append(el('p',{class:'small',text:v.direccion}));
+    d.append(el('p',{class:'small',text:v.hora}));
+    if (v.mapa) d.append(el('a',{class:'btn ghost',href:v.mapa,target:'_blank',rel:'noopener',text:'Ver en el mapa'}));
+    venues.append(d);
+  });
+
+  if (!C.regalos || !C.regalos.length) $('#gifts').remove();
+  else C.regalos.forEach(g => {
+    const b = el('button',{class:'copy',type:'button',text:'Copiar'});
+    b.onclick = () => { const num=(g.match(/\d[\d\s-]{4,}/)||[g])[0].replace(/\s/g,''); navigator.clipboard?.writeText(num).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500)}); };
+    $('#giftList').append(el('div',{class:'gift'}, el('span',{text:g}), b));
+  });
+
+  // ---------- cronograma (recorrido punteado) ----------
+  const ICONOS = {
+    copas:   '<path d="M9 6h8l-1 9a3 3 0 0 1-6 0z"/><path d="M13 18v12M9 30h8"/><path d="M23 6h8l1 9a3 3 0 0 1-6 0z" transform="rotate(12 27 12)"/><path d="M26 18l-2 12M21 30l8 1"/><path d="M19 1v3M15 2l1 2M23 2l-1 2"/>',
+    anillos: '<circle cx="15" cy="22" r="9"/><circle cx="25" cy="22" r="9"/><path d="M13 9l2-4 2 4-2 2z"/><path d="M31 6l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>',
+    cena:    '<circle cx="20" cy="20" r="10"/><circle cx="20" cy="20" r="6"/><path d="M5 8v8a2 2 0 0 0 2 2v14M5 8v5M9 8v8a2 2 0 0 1-2 2"/><path d="M35 8c-3 2-3 9 0 10v14"/>',
+    baile:   '<path d="M20 2v6"/><circle cx="20" cy="20" r="12"/><path d="M8 20h24M10 14h20M10 26h20"/><path d="M20 8c-5 4-5 20 0 24M20 8c5 4 5 20 0 24"/><path d="M34 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>',
+    torta:   '<path d="M20 4c-2 2-2 4 0 5 2-1 2-3 0-5zM20 9v5"/><rect x="11" y="14" width="18" height="8" rx="1"/><rect x="6" y="22" width="28" height="11" rx="1"/><path d="M6 27c4 2 6-2 9 0s6-2 10 0 6-2 9 0"/>',
+    luna:    '<path d="M24 6a12 12 0 1 0 10 18A10 10 0 0 1 24 6z"/><path d="M10 6l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM33 4l.8 1.6 1.6.8-1.6.8-.8 1.6-.8-1.6-1.6-.8 1.6-.8z"/>'
+  };
+  const ICONO_POR_DEFECTO = ['copas','anillos','cena','baile','torta','luna'];
+  (function route(){
+    const items = C.cronograma || [];
+    if (!items.length){ $('#cronograma').remove(); return; }
+    const n = items.length, step = 120, W = n*step, H = 132;
+    const xs = items.map((_,i) => step/2 + i*step);
+    const ys = items.map((_,i) => i%2 ? 98 : 86);
+    // trazo: entra desde la izquierda, une las etapas (con un rulo en el primer tramo) y termina en un corazón
+    let d = `M 4 ${ys[0]+10} C ${xs[0]-30} ${ys[0]+14}, ${xs[0]-20} ${ys[0]}, ${xs[0]} ${ys[0]}`;
+    for (let i=0;i<n-1;i++){
+      const x0=xs[i], y0=ys[i], x1=xs[i+1], y1=ys[i+1];
+      d += (i===0 && n>1)
+        ? ` C ${x0+175} ${y0-95}, ${x1-175} ${y1-95}, ${x1} ${y1}`   // tramo con rulo
+        : ` C ${x0+60} ${y0+26}, ${x1-60} ${y1-26}, ${x1} ${y1}`;    // tramo ondulado
+    }
+    const xl = xs[n-1], yl = ys[n-1];
+    d += ` C ${xl+22} ${yl+10}, ${xl+36} ${yl-8}, ${W-14} ${yl-4}`;
+    const hx = W-8, hy = yl-6;
+    const heart = `<path class="end" d="M ${hx} ${hy+5} c -6 -4 -7 -8 -4 -10 2 -1.5 4 0 4 2 0 -2 2 -3.5 4 -2 3 2 2 6 -4 10 z"/>`;
+    let g = `<path class="trail" d="${d}"/>` + heart;
+    items.forEach((it,i) => {
+      const ico = ICONOS[it.icono] || ICONOS[ICONO_POR_DEFECTO[i % ICONO_POR_DEFECTO.length]];
+      g += `<g class="ico" transform="translate(${xs[i]-20} ${ys[i]-64})">${ico}</g>`;
+      g += `<circle class="dot" cx="${xs[i]}" cy="${ys[i]}" r="3.4"/>`;
+    });
+    $('#route').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cronograma">${g}</svg>`;
+    const stops = el('div',{class:'stops'}); stops.style.gridTemplateColumns = `repeat(${n},1fr)`;
+    items.forEach(it => stops.append(el('div',{},
+      el('div',{class:'h',text:it.hora}), el('div',{class:'t',text:(it.titulo||'').toUpperCase()}),
+      ...(it.texto ? [el('div',{class:'x',text:it.texto})] : []))));
+    $('#route').append(stops);
+  })();
+
+  // ---------- música (Spotify) ----------
+  (function music(){
+    const sec = $('#musica'), pid = (C.spotifyPlaylistId||'').trim();
+    const LOCAL = location.protocol === 'file:';
+    const fallback = () => {
+      $('#songSearch').hidden = true;
+      if (C.playlist) $('#songFallback').replaceChildren(el('a',{class:'btn ghost',href:C.playlist,target:'_blank',rel:'noopener',text:'Sumá tu canción en Spotify'}));
+      else if (!pid) sec.remove();
+    };
+    if (pid) $('#player').append(el('iframe',{title:'Playlist de los novios',loading:'lazy',
+      src:`https://open.spotify.com/embed/playlist/${encodeURIComponent(pid)}?utm_source=generator`,
+      allow:'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'}));
+    if (!C.buscadorSpotify || (!pid && !LOCAL)) { fallback(); return; }
+    $('#songSearch').hidden = false;
+
+    const q = $('#songQ'), list = $('#songResults'), status = $('#songStatus');
+    const DEMO_SONGS = [
+      {uri:'demo1',nombre:'Canción de ejemplo',artistas:'Artista uno',imagen:null},
+      {uri:'demo2',nombre:'Otra canción de ejemplo',artistas:'Artista dos',imagen:null},
+      {uri:'demo3',nombre:'Tema bailable',artistas:'Artista tres',imagen:null}];
+    async function search(text){
+      if (LOCAL){ await new Promise(r=>setTimeout(r,200)); return DEMO_SONGS; }
+      const r = await fetch('/api/spotify/search?q='+encodeURIComponent(text));
+      if (r.status === 503 || r.status === 404) { fallback(); return null; }
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }
+    async function add(uri){
+      if (LOCAL){ await new Promise(r=>setTimeout(r,300)); return {ok:true}; }
+      const r = await fetch('/api/spotify/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uri})});
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }
+    let timer, seq = 0;
+    q.addEventListener('input', () => {
+      clearTimeout(timer); status.textContent = '';
+      const text = q.value.trim();
+      if (text.length < 2){ list.replaceChildren(); return; }
+      timer = setTimeout(async () => {
+        const my = ++seq;
+        try{
+          const items = await search(text);
+          if (my !== seq || !items) return;
+          list.replaceChildren(...items.map(s => {
+            const b = el('button',{type:'button',text:'Agregar'});
+            b.onclick = async () => {
+              b.disabled = true; b.textContent = '…';
+              try{
+                const r = await add(s.uri);
+                b.textContent = r.repetida ? 'Ya está' : '¡Listo!'; b.classList.add('ok');
+                status.textContent = r.repetida ? `«${s.nombre}» ya estaba en la playlist 🙌` : `¡Sumamos «${s.nombre}» a la playlist! ♫`;
+                if (pid && !r.repetida){ const f = $('#player iframe'); if (f) f.src = f.src; }
+              }catch(e){ b.disabled = false; b.textContent = 'Agregar'; status.textContent = 'No se pudo agregar. Probá de nuevo.'; }
+            };
+            return el('li',{}, s.imagen ? el('img',{src:s.imagen,alt:''}) : el('div',{class:'ph'}),
+              el('div',{class:'info'}, el('b',{text:s.nombre}), el('span',{text:s.artistas})), b);
+          }));
+          if (!items.length) status.textContent = 'No encontramos ese tema. Probá con otro nombre.';
+        }catch(e){ if (my === seq) status.textContent = 'La búsqueda no está disponible en este momento.'; }
+      }, 350);
+    });
+  })();
+
+  // ---------- cuenta regresiva ----------
+  const target = new Date(C.fecha).getTime();
+  function tick(){
+    let s = Math.max(0, Math.floor((target - Date.now())/1000));
+    $('#cd-d').textContent = Math.floor(s/86400);
+    $('#cd-h').textContent = Math.floor(s%86400/3600);
+    $('#cd-m').textContent = Math.floor(s%3600/60);
+  }
+  tick(); setInterval(tick, 30000);
+
+  // ---------- animación al hacer scroll ----------
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} }),{threshold:.12}) : null;
+  document.querySelectorAll('.reveal').forEach(n => io ? io.observe(n) : n.classList.add('in'));
+
+  // ---------- datos (Supabase o demo) ----------
+  const DIETAS = ['De todo','Vegetariano/a','Vegano/a','Celíaco/a','Otra'];
+  let demoInvite = {cancion:null, mensaje:null, respondido:false, personas:[
+    {id:1, nombre:'María Pérez', apodo:'Mari', asiste:null, dieta:null, dieta_otra:null},
+    {id:2, nombre:'Juan Gómez',  apodo:'Juan', asiste:null, dieta:null, dieta_otra:null}]};
+  async function rpc(fn, params){
+    if (DEMO){
+      await new Promise(r=>setTimeout(r,250));
+      if (fn==='get_invite') return code ? JSON.parse(JSON.stringify(demoInvite)) : null;
+      if (fn==='submit_rsvp'){
+        params.p_personas.forEach(r => Object.assign(demoInvite.personas.find(p=>p.id===r.id), r));
+        Object.assign(demoInvite,{cancion:params.p_cancion,mensaje:params.p_mensaje,respondido:true});
+        return true;
+      }
+    }
+    const headers = {'Content-Type':'application/json', apikey:C.supabaseKey};
+    if (C.supabaseKey.startsWith('eyJ')) headers.Authorization = 'Bearer '+C.supabaseKey;
+    const r = await fetch(`${C.supabaseUrl.replace(/\/$/,'')}/rest/v1/rpc/${fn}`, {method:'POST',headers,body:JSON.stringify(params)});
+    if (!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }
+
+  const box = $('#rsvpBox');
+  let inv = null;
+  const apodo = p => p.apodo || p.nombre.split(' ')[0];
+  const saludo = () => { const a = inv.personas.map(apodo); return a.length>1 ? a.slice(0,-1).join(', ')+' y '+a[a.length-1] : a[0]; };
+
+  function playlistLink(){
+    if (!document.getElementById('musica')) return null;
+    return el('a',{class:'spotify',href:'#musica',text:'♫ Pedí una canción para la fiesta'});
+  }
+
+  function showNoCode(){
+    $('#heroCta').remove();
+    box.replaceChildren(
+      el('h2',{text:'Confirmar asistencia'}),
+      el('p',{class:'small',text:'Para confirmar, abrí el link personal que te enviamos por WhatsApp.'}));
+  }
+
+  function showDone(){
+    const vienen = inv.personas.filter(p=>p.asiste);
+    const ul = el('ul',{class:'summary'});
+    inv.personas.forEach(p => ul.append(el('li',{}, el('span',{text:p.nombre}),
+      el('span',{text: p.asiste ? 'Viene' + (p.dieta && p.dieta!=='De todo' ? ' · '+(p.dieta==='Otra' ? (p.dieta_otra||'Otra') : p.dieta) : '') : 'No viene'}))));
+    box.replaceChildren(el('div',{class:'done'},
+      el('p',{class:'big',text: vienen.length ? '¡Qué alegría que vengan!' : '¡Gracias por avisarnos!'}),
+      ul,
+      el('p',{class:'small',text: vienen.length ? '¡Los esperamos!' : 'Los vamos a extrañar.'}),
+      el('p',{class:'small',text:`${C.novia} y ${C.novio} ♥`})));
+    const pl = playlistLink(); if (pl && vienen.length) box.append(el('div',{},pl));
+    const b = el('button',{class:'btn ghost',type:'button',text:'Corregir la respuesta'});
+    b.onclick = showForm; box.append(el('div',{},b));
+  }
+
+  function radio(name, value, text, checked, cls){
+    const id = name+'-'+value.replace(/\W/g,'');
+    const w = el('div',{class:'opt'+(cls?' '+cls:'')});
+    const i = el('input',{type:'radio',name,id,value}); i.checked = !!checked;
+    w.append(i, el('label',{for:id,text}));
+    return w;
+  }
+
+  function showForm(){
+    const solo = inv.personas.length===1;
+    const f = el('form',{novalidate:''});
+    inv.personas.forEach((p,idx) => {
+      const n = apodo(p), k = 'p'+p.id;
+      const card = el('div',{class:'person','data-id':p.id});
+      if (!solo) card.append(el('p',{class:'count',text:`${idx+1} DE ${inv.personas.length}`}));
+      card.append(el('p',{class:'full',text:p.nombre}));
+
+      const qa = el('div',{}, el('p',{class:'q',text: solo ? '¿Venís?' : `¿${n} viene?`}),
+        el('div',{class:'opts'},
+          radio(k+'a','si', solo ? 'Sí, voy' : 'Sí, viene', p.asiste===true),
+          radio(k+'a','no', solo ? 'No puedo ir' : 'No puede venir', p.asiste===false)));
+      const dietOpts = el('div',{class:'opts two'});
+      DIETAS.forEach((d,i) => dietOpts.append(radio(k+'d', d, d, (p.dieta||'De todo')===d, i===DIETAS.length-1?'wide':'')));
+      const otra = el('input',{type:'text',maxlength:'300',placeholder:'Contanos cuál (alergias, etc.)'});
+      otra.value = p.dieta_otra||''; otra.className='otra';
+      const qd = el('div',{class:'diet'}, el('p',{class:'q',text: solo ? '¿Comés de todo?' : `¿${n} come de todo?`}),
+        el('p',{class:'hint',text:'Para avisarle a la cocina.'}), dietOpts, otra);
+      card.append(qa, qd);
+
+      const sync = () => {
+        qd.hidden = !card.querySelector(`[name=${k}a][value=si]`).checked;
+        otra.hidden = !card.querySelector(`[name=${k}d][value=Otra]`).checked;
+      };
+      card.addEventListener('change', sync); sync();
+      f.append(card);
+    });
+
+    const msj = el('textarea',{id:'msj',maxlength:'1000'}); msj.value = inv.mensaje||'';
+    f.append(el('div',{class:'extra'},
+      el('div',{}, el('label',{class:'q',for:'msj',text:'Mensaje para los novios (opcional)'}), msj)));
+
+    const btn = el('button',{class:'btn',type:'submit',text:'Enviar respuesta'});
+    const msg = el('p',{class:'msg',role:'status'});
+    f.append(btn, msg);
+
+    f.onsubmit = async e => {
+      e.preventDefault(); msg.textContent='';
+      const resp = [];
+      for (const card of f.querySelectorAll('.person')){
+        const id = +card.dataset.id, p = inv.personas.find(x=>x.id===id), k='p'+id;
+        const a = card.querySelector(`[name=${k}a]:checked`);
+        if (!a){ msg.textContent = solo ? 'Contanos si venís.' : `Falta contarnos si ${apodo(p)} viene.`; card.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+        const d = card.querySelector(`[name=${k}d]:checked`).value;
+        const otra = card.querySelector('.otra').value.trim();
+        if (a.value==='si' && d==='Otra' && !otra){ msg.textContent = `Contanos qué come ${solo?'':apodo(p)}`.trim()+'.'; card.querySelector('.otra').focus(); return; }
+        resp.push({id, asiste:a.value==='si', dieta:a.value==='si'?d:null, dieta_otra:a.value==='si'&&d==='Otra'?otra:null});
+      }
+      btn.disabled = true;
+      try{
+        const ok = await rpc('submit_rsvp',{p_codigo:code, p_personas:resp, p_cancion:inv.cancion||'', p_mensaje:msj.value.trim()});
+        if (ok === false) throw new Error('codigo');
+        resp.forEach(r => Object.assign(inv.personas.find(p=>p.id===r.id), r));
+        Object.assign(inv,{mensaje:msj.value.trim(), respondido:true});
+        showDone(); box.scrollIntoView({behavior:'smooth',block:'start'});
+      }catch(err){ msg.textContent='No se pudo enviar. Probá de nuevo en un momento.'; btn.disabled=false; }
+    };
+
+    box.replaceChildren(
+      el('p',{class:'eyebrow',text:'CONFIRMAR ASISTENCIA'}),
+      el('p',{class:'hello',text:`¡Hola, ${saludo()}!`}),
+      el('p',{class:'small',text: solo ? 'Este link es para vos.' : `Este link es para ${inv.personas.length} personas. Contanos por cada una si viene.`}));
+    if (C.confirmarHasta) box.append(el('p',{class:'small',text:C.confirmarHasta}));
+    box.append(f);
+  }
+
+  (async function init(){
+    if (DEMO) document.body.append(el('div',{class:'demo-badge',text:'Modo demo · ver LEEME.md'}));
+    if (!code){ showNoCode(); return; }
+    try{
+      inv = await rpc('get_invite',{p_codigo:code});
+      if (!inv || !inv.personas || !inv.personas.length){ showNoCode(); return; }
+      if (inv.respondido) showDone(); else showForm();
+    }catch(e){
+      box.replaceChildren(el('p',{class:'small',text:'No pudimos cargar tu invitación. Recargá la página en un momento.'}));
+    }
+  })();
+})();
+</script>
+</body>
+</html>
