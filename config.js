@@ -54,6 +54,6 @@ window.CONFIG = {
   fraseAutor: "",
 
   // ---- Supabase (ver LEEME.md). Si queda vacío, el sitio funciona en modo demo.
-  supabaseUrl: "",      // ej.: "https://abcdefgh.supabase.co"
-  supabaseKey: ""       // clave "publishable" o "anon" (pública, NO la secreta)
+   supabaseUrl: "https://qyoqulgrjwulfrweplpx.supabase.co",
+  supabaseKey: "sb_publishable_SDOvxobCaHcIDBi0aiJTwA_xVuGhIvg"
 };
