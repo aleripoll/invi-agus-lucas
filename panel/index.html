@@ -112,9 +112,10 @@
     <div class="upload">
       <p>Cargá la lista de invitados desde una planilla de Excel (o Google Sheets descargada como .xlsx o .csv).</p>
       <ol>
-        <li>Descargá la plantilla y completala: una fila por persona.</li>
-        <li><b>Grupo</b>: las personas con el mismo grupo comparten un link (ej.: "Familia Pérez"). Si lo dejás vacío, esa persona tiene su propio link.</li>
-        <li><b>Apodo</b> (cómo le dicen) y <b>Teléfono</b> son opcionales. El teléfono sirve para el botón de WhatsApp.</li>
+        <li>Descargá la plantilla y escribí el <b>Nombre completo</b> de cada invitado, uno por fila.</li>
+        <li><b>Nombre de pila</b> se completa solo con la primera palabra del nombre. Cambialo si le dicen distinto (ej.: "Negro"). Es el nombre que aparece en la invitación.</li>
+        <li><b>Grupo / Invitado principal</b> se completa solo con el nombre de cada uno, o sea, cada persona tiene su propio link. Para un <b>+1</b>, escribí ahí el nombre completo de su invitado principal, exactamente igual. Así comparten el mismo link.</li>
+        <li><b>Celular del invitado principal</b> es opcional y sirve para el botón de WhatsApp.</li>
         <li>Subila. Podés volver a subirla con más gente: los que ya estaban no se duplican.</li>
       </ol>
       <div class="actions">
@@ -133,7 +134,7 @@
       <button class="chip" data-f="respondieron" type="button">Respondieron</button>
     </div>
     <table>
-      <thead><tr><th>Grupo</th><th>Personas</th><th>Respondió</th><th>Link</th></tr></thead>
+      <thead><tr><th>Invitación</th><th>Personas</th><th>Respondió</th><th>Link</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
 
@@ -288,16 +289,20 @@
 
   // ---------- cargar invitados desde planilla ----------
   const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-  const COLS = {
-    grupo:['grupo','invitacion','familia','link'],
-    nombre:['nombre','nombre completo','nombre y apellido','invitado','persona'],
-    apodo:['apodo','sobrenombre','como le dicen','le dicen'],
-    telefono:['telefono','tel','celular','cel','whatsapp','movil']};
+  // reconoce los títulos de columna (plantilla nueva y variantes comunes)
+  function campo(titulo){
+    const t = norm(titulo);
+    if (/celular|telefono|whatsapp|movil|^tel\b|^cel\b/.test(t)) return 'telefono';
+    if (/pila|apodo|sobrenombre|le dicen/.test(t)) return 'apodo';
+    if (/grupo|invitado principal|invitacion|^link/.test(t)) return 'grupo';
+    if (/nombre|invitado|persona/.test(t)) return 'nombre';
+    return null;
+  }
   function mapRow(row){
     const out = {};
     for (const [k,v] of Object.entries(row)){
-      const nk = norm(k);
-      for (const [field,aliases] of Object.entries(COLS)) if (!out[field] && aliases.includes(nk)) out[field] = String(v).trim();
+      const f = campo(k); const val = String(v ?? '').trim();
+      if (f && !out[f] && val) out[f] = val;
     }
     return out;
   }
@@ -320,16 +325,36 @@
     return body.filter(r=>r.some(v=>v.trim())).map(r => Object.fromEntries(head.map((h,i)=>[h, r[i]||''])));
   }
 
+  const TPL_HEAD = ['Nombre completo','Nombre de pila','Grupo / Invitado principal','Celular del invitado principal'];
   $('#tpl').onclick = async () => {
     try{
       const X = await loadXLSX();
-      const ws = X.utils.aoa_to_sheet([['Grupo','Nombre','Apodo','Teléfono'],
-        ['Familia Pérez','Marta Pérez','Marta','099123456'],['Familia Pérez','Luis Pérez','Luis',''],['','Rosa Gómez','Tía Rosa','098765432']]);
-      ws['!cols'] = [{wch:22},{wch:28},{wch:14},{wch:14}];
-      const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, 'Invitados');
+      const FILAS = 400;
+      const aoa = [TPL_HEAD];
+      for (let r=2; r<=FILAS+1; r++) aoa.push(['', {t:'s', v:'', f:`IF(TRIM(A${r})="","",LEFT(TRIM(A${r}),FIND(" ",TRIM(A${r})&" ")-1))`}, {t:'s', v:'', f:`IF(TRIM(A${r})="","",TRIM(A${r}))`}, '']);
+      const ws = X.utils.aoa_to_sheet(aoa);
+      ws['!cols'] = [{wch:30},{wch:18},{wch:32},{wch:30}];
+      const ayuda = X.utils.aoa_to_sheet([
+        ['Cómo completar la planilla'],[],
+        ['1. Escribí el Nombre completo de cada invitado (una fila por persona).'],
+        ['2. Nombre de pila se completa solo con la primera palabra. Cambialo si le dicen distinto: es el nombre que aparece en la invitación ("¿Ale viene?").'],
+        ['3. Grupo / Invitado principal se completa solo con el mismo nombre: cada persona tiene su propio link.'],
+        ['   Para un +1, borrá lo que aparece y escribí el Nombre completo de su invitado principal, exactamente igual. Así comparten el mismo link.'],
+        ['4. Celular del invitado principal es opcional (para mandar el link por WhatsApp).'],
+        ['5. Guardá y subí el archivo en el panel.'],[],
+        ['Ejemplo:'],
+        TPL_HEAD,
+        ['Alejandra Ripoll','Ale','Alejandra Ripoll','099123456'],
+        ['Joaquín Domínguez','Negro','Alejandra Ripoll',''],
+        ['Rosa Gómez','Rosa','Rosa Gómez','098765432'],[],
+        ['Resultado: un link para Ale y Negro (cada uno confirma por separado) y otro link para Rosa.']]);
+      ayuda['!cols'] = [{wch:30},{wch:18},{wch:32},{wch:30}];
+      const wb = X.utils.book_new();
+      X.utils.book_append_sheet(wb, ws, 'Invitados');
+      X.utils.book_append_sheet(wb, ayuda, 'Cómo completar');
       X.writeFile(wb, 'plantilla-invitados.xlsx');
     }catch(e){
-      downloadBlob(new Blob(['\ufeffGrupo;Nombre;Apodo;Teléfono\r\nFamilia Pérez;Marta Pérez;Marta;099123456\r\n'],{type:'text/csv'}),'plantilla-invitados.csv');
+      downloadBlob(new Blob(['\ufeff'+TPL_HEAD.join(';')+'\r\n'],{type:'text/csv'}),'plantilla-invitados.csv');
     }
   };
 
@@ -349,16 +374,18 @@
     }catch(err){ box.replaceChildren(el('p',{class:'warn',text:'No se pudo leer el archivo. Probá guardarlo como .xlsx o .csv.'})); return; }
     if (!rows.length){ box.replaceChildren(el('p',{class:'warn',text:'No encontré invitados. La planilla tiene que tener una columna "Nombre" en la primera fila.'})); return; }
 
-    rows.forEach(r => { if (!r.grupo) r.grupo = r.nombre; });
+    rows.forEach(r => { if (!r.grupo) r.grupo = r.nombre; if (!r.apodo) r.apodo = r.nombre.split(/\s+/)[0]; });
     const existe = r => data.personas.some(p => p.grupo===r.grupo && norm(p.nombre)===norm(r.nombre));
     const nuevos = rows.filter(r=>!existe(r));
     const grupos = new Set(rows.map(r=>r.grupo));
     const gruposNuevos = [...grupos].filter(g => !data.invitaciones.some(i=>i.grupo===g));
 
+    const nombres = new Set([...rows.map(r=>norm(r.nombre)), ...data.personas.map(p=>norm(p.nombre)), ...data.invitaciones.map(i=>norm(i.grupo))]);
+    const huerfanos = rows.filter(r => !nombres.has(norm(r.grupo)));
     const tbody = el('tbody');
-    rows.slice(0,12).forEach(r => tbody.append(el('tr',{}, el('td',{text:r.grupo}), el('td',{text:r.nombre}), el('td',{text:r.apodo||''}), el('td',{text:r.telefono||''}),
+    rows.slice(0,12).forEach(r => tbody.append(el('tr',{}, el('td',{text:r.grupo}), el('td',{text:r.nombre}), el('td',{text:r.apodo||r.nombre.split(' ')[0]}), el('td',{text:r.telefono||''}),
       el('td',{text: existe(r) ? 'Ya estaba' : 'Nuevo'}))));
-    const table = el('table',{}, el('thead',{}, el('tr',{}, ...['Grupo','Nombre','Apodo','Teléfono',''].map(t=>el('th',{text:t})))), tbody);
+    const table = el('table',{}, el('thead',{}, el('tr',{}, ...['Invitado principal','Nombre completo','Nombre de pila','Celular',''].map(t=>el('th',{text:t})))), tbody);
     const go = el('button',{type:'button',text:`Cargar ${nuevos.length} invitado${nuevos.length===1?'':'s'}`});
     const cancel = el('button',{class:'ghost',type:'button',text:'Cancelar'});
     cancel.onclick = () => box.replaceChildren();
@@ -385,6 +412,7 @@
     box.replaceChildren(
       el('p',{class:'sum',text:`${rows.length} personas en ${grupos.size} invitaciones · Nuevas: ${nuevos.length} · Ya estaban: ${rows.length-nuevos.length} · Links nuevos: ${gruposNuevos.length}`}),
       table, ...(rows.length>12 ? [el('p',{class:'muted',text:`… y ${rows.length-12} más`})] : []),
+      ...(huerfanos.length ? [el('p',{class:'warn',text:`Ojo: en ${huerfanos.length===1?'esta fila':'estas filas'} el invitado principal no coincide con ningún nombre de la lista (¿está bien escrito?): ${huerfanos.slice(0,5).map(r=>r.nombre+' → '+r.grupo).join(' · ')}`})] : []),
       el('div',{class:'actions',style:'margin-top:12px'}, go, cancel));
   };
 
@@ -396,7 +424,7 @@
   // ---------- descargar respuestas (Excel) ----------
   $('#csv').onclick = async () => {
     const I = Object.fromEntries(data.invitaciones.map(i=>[i.grupo,i]));
-    const head = ['Grupo','Nombre','Apodo','Asiste','Comida','Respondió','Teléfono','Link','Mensaje del grupo'];
+    const head = ['Invitación (invitado principal)','Nombre completo','Nombre de pila','Asiste','Comida','Respondió','Celular','Link','Mensaje'];
     const lines = data.personas.map(p => { const i = I[p.grupo]||{}; return [
       p.grupo, p.nombre, p.apodo||'', p.asiste===true?'Sí':p.asiste===false?'No':'Sin responder',
       p.asiste ? dietaTxt(p) : '', i.respondido_en ? new Date(i.respondido_en).toLocaleString('es-UY') : '',
