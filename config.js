@@ -44,7 +44,7 @@ window.CONFIG = {
 
   // ---- Spotify (ver LEEME.md)
   // ID de la playlist: lo que va después de /playlist/ en el link, ej.: open.spotify.com/playlist/37i9dQZF1DX...
-  spotifyPlaylistId: "",
+  spotifyPlaylistId: "0bi8R6YkS9Aj38BFCPfk5i",
   // Buscador para que los invitados agreguen temas directo (necesita configurar Spotify en Vercel).
   buscadorSpotify: true,
   // Plan B si no configurás el buscador: link de "Invitar colaboradores" de la playlist ("" para ocultar).
