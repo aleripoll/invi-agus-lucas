@@ -75,7 +75,19 @@
   .ok-msg{color:var(--ok);font-weight:500;margin-top:10px}
   .del{border-color:#9a4a3a66;color:var(--no)}
   .demo{background:#2b3324;color:#fff;font-size:13px;padding:6px 10px;border-radius:6px;display:inline-block;margin-top:10px}
+  .addform{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+  .addform .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:8px}
+  .addform label{display:grid;gap:4px;font-size:13px;font-weight:500;color:var(--soft)}
+  .addform input,.addform select{width:100%;min-width:0;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+  .formmsg{margin-top:8px;font-weight:500;color:var(--ok);min-height:1.2em}
+  .formmsg.err{color:var(--no)}
+  .small{font-size:13px;margin-bottom:10px}
+  .x{background:none;border:0;color:var(--soft);padding:0 6px;font-size:16px;line-height:1;cursor:pointer;vertical-align:middle}
+  .x:hover{color:var(--no)}
+  .missing{margin-top:14px;padding:12px 14px;border:1px solid #9a4a3a44;border-radius:8px;background:#9a4a3a0d}
+  .missing .radio{display:block;margin-top:6px;cursor:pointer}
 </style>
+
 </head>
 <body>
 <div class="wrap">
@@ -95,7 +107,7 @@
       <div><h1 id="title"></h1><p class="muted" id="updated"></p></div>
       <div class="actions">
         <button class="ghost" id="refresh" type="button">↻ Actualizar</button>
-        <button class="ghost" id="csv" type="button">⬇ Descargar planilla</button>
+        <button class="ghost" id="dl" type="button">⬇ Descargar planilla</button>
         <a class="btn ghost" id="playlist" target="_blank" rel="noopener" hidden>♫ Playlist</a>
         <button class="ghost" id="logout" type="button">Salir</button>
       </div>
@@ -104,52 +116,66 @@
     <div class="cards" id="cards"></div>
     <div class="bar" id="bar"></div>
 
-    <h2>Para la cocina</h2>
-    <p class="muted" style="margin:-6px 0 10px">Solo de los que confirmaron que vienen.</p>
-    <div class="kitchen" id="kitchen"></div>
-
-    <h2>Cargar invitados</h2>
-    <div class="upload">
-      <p>Cargá la lista de invitados desde una planilla de Excel (o Google Sheets descargada como .xlsx o .csv).</p>
-      <ol>
-        <li>Descargá la plantilla y escribí el <b>Nombre completo</b> de cada invitado, uno por fila.</li>
-        <li><b>Nombre de pila</b> se completa solo con la primera palabra del nombre. Cambialo si le dicen distinto (ej.: "Negro"). Es el nombre que aparece en la invitación.</li>
-        <li><b>Grupo / Invitado principal</b> se completa solo con el nombre de cada uno, o sea, cada persona tiene su propio link. Para un <b>+1</b>, escribí ahí el nombre completo de su invitado principal, exactamente igual. Así comparten el mismo link.</li>
-        <li><b>Celular del invitado principal</b> es opcional y sirve para el botón de WhatsApp.</li>
-        <li>Subila. Podés volver a subirla con más gente: los que ya estaban no se duplican.</li>
-      </ol>
-      <div class="actions">
-        <button class="ghost" id="tpl" type="button">⬇ Descargar plantilla</button>
-        <label class="btn" for="file">⬆ Subir planilla</label>
-        <input type="file" id="file" accept=".xlsx,.xls,.csv,.ods">
-      </div>
-      <div class="preview" id="preview"></div>
-    </div>
-
     <h2>Invitaciones</h2>
     <div class="tools">
       <input type="search" id="q" placeholder="Buscar por nombre…">
       <button class="chip on" data-f="todas" type="button">Todas</button>
       <button class="chip" data-f="faltan" type="button">Faltan responder</button>
       <button class="chip" data-f="respondieron" type="button">Respondieron</button>
+      <button id="addBtn" type="button">+ Agregar invitado</button>
     </div>
+
+    <form id="addForm" class="addform" hidden>
+      <div class="grid">
+        <label>Nombre completo<input type="text" id="aNombre" maxlength="120" required></label>
+        <label>Nombre de pila<input type="text" id="aApodo" maxlength="60" placeholder="Se completa solo"></label>
+        <label>Invitación
+          <select id="aGrupo"></select>
+        </label>
+        <label id="aTelWrap">Celular<input type="text" id="aTel" maxlength="40" placeholder="Opcional"></label>
+      </div>
+      <p class="muted small">Elegí <b>Link propio</b> para una invitación nueva, o el nombre del invitado principal si es su +1.</p>
+      <div class="actions"><button type="submit">Agregar</button><button class="ghost" type="button" id="addCancel">Cancelar</button></div>
+      <p class="formmsg" id="addMsg" role="status"></p>
+    </form>
+
     <table>
       <thead><tr><th>Invitación</th><th>Personas</th><th>Respondió</th><th>Link</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
 
+    <h2>Para la cocina</h2>
+    <p class="muted" style="margin:-6px 0 10px">Solo de los que confirmaron que vienen.</p>
+    <div class="kitchen" id="kitchen"></div>
+
     <h2>Mensajes para ustedes</h2>
     <div class="msgs" id="msgs"></div>
+
+    <h2>Cargar o actualizar desde Excel</h2>
+    <div class="upload">
+      <ol>
+        <li><b>Descargá la planilla.</b> Trae a todos los invitados que ya están, con sus respuestas, y filas vacías para agregar más.</li>
+        <li><b>Nombre completo</b> es lo único obligatorio. <b>Nombre de pila</b> se completa solo con la primera palabra: cambialo si le dicen distinto (es el nombre que aparece en la invitación).</li>
+        <li><b>Grupo / Invitado principal</b> se completa solo con el mismo nombre: cada persona tiene su propio link. Para un <b>+1</b>, escribí ahí el nombre completo de su invitado principal, exactamente igual, y comparten el link.</li>
+        <li><b>Subila.</b> Antes de guardar vas a ver qué cambia. Si sacaste a alguien de la planilla, te pregunta si eliminarlo.</li>
+      </ol>
+      <p class="muted small">Las columnas marcadas "no editar" (asistencia, comida, link…) son solo para consultar y no se modifican al subir la planilla.</p>
+      <div class="actions">
+        <button class="ghost" id="dl2" type="button">⬇ Descargar planilla</button>
+        <label class="btn" for="file">⬆ Subir planilla</label>
+        <input type="file" id="file" accept=".xlsx,.xls,.csv,.ods">
+      </div>
+      <div class="preview" id="preview"></div>
+    </div>
   </div>
 </div>
-
 <script>
 (function(){
   const C = window.CONFIG || {};
   const $ = s => document.querySelector(s);
   const el = (tag, attrs={}, ...kids) => { const e=document.createElement(tag); for(const k in attrs){ if(k==='text') e.textContent=attrs[k]; else e.setAttribute(k,attrs[k]); } kids.forEach(c=>e.append(c)); return e; };
   const DEMO = !C.supabaseUrl || !C.supabaseKey;
-  const SITE = location.origin.startsWith('http') ? location.origin : 'https://TU-SITIO.vercel.app';
+  const SITE = location.origin.startsWith('http') ? location.origin : 'https://agus-lucas.vercel.app';
   const couple = `${C.novia||''} & ${C.novio||''}`;
   $('#loginTitle').textContent = `Panel de ${couple}`;
   document.title = `Panel · ${couple}`;
@@ -157,18 +183,21 @@
 
   let clave = null, data = null, filtro = 'todas';
 
+  // ---------- datos de ejemplo (modo demo) ----------
+  let demoId = 10;
   const DEMO_DATA = {
     invitaciones:[
-      {grupo:'Ale y Negro',codigo:'demo1',telefono:'099123456',mensaje:'¡Felicidades! Nos vemos en la pista.',respondido_en:new Date(Date.now()-864e5).toISOString()},
-      {grupo:'Familia Pérez',codigo:'demo2',telefono:null,mensaje:null,respondido_en:null},
-      {grupo:'Tía Rosa',codigo:'demo3',telefono:'098765432',mensaje:null,respondido_en:new Date(Date.now()-3*864e5).toISOString()}],
+      {grupo:'Alejandra Ripoll',codigo:'demo1',telefono:'099123456',mensaje:'¡Felicidades! Nos vemos en la pista.',respondido_en:new Date(Date.now()-864e5).toISOString()},
+      {grupo:'Marta Pérez',codigo:'demo2',telefono:null,mensaje:null,respondido_en:null},
+      {grupo:'Rosa Gómez',codigo:'demo3',telefono:'098765432',mensaje:null,respondido_en:new Date(Date.now()-3*864e5).toISOString()}],
     personas:[
-      {grupo:'Ale y Negro',nombre:'Alejandra Ripoll',apodo:'Ale',asiste:true,dieta:'Vegetariano/a'},
-      {grupo:'Ale y Negro',nombre:'Joaquín Domínguez',apodo:'Negro',asiste:true,dieta:'De todo'},
-      {grupo:'Familia Pérez',nombre:'Marta Pérez',apodo:'Marta',asiste:null},
-      {grupo:'Familia Pérez',nombre:'Luis Pérez',apodo:'Luis',asiste:null},
-      {grupo:'Tía Rosa',nombre:'Rosa Gómez',apodo:'Rosa',asiste:false}]};
+      {id:1,grupo:'Alejandra Ripoll',nombre:'Alejandra Ripoll',apodo:'Ale',asiste:true,dieta:'Vegetariano/a'},
+      {id:2,grupo:'Alejandra Ripoll',nombre:'Joaquín Domínguez',apodo:'Negro',asiste:true,dieta:'De todo'},
+      {id:3,grupo:'Marta Pérez',nombre:'Marta Pérez',apodo:'Marta',asiste:null},
+      {id:4,grupo:'Marta Pérez',nombre:'Luis Pérez',apodo:'Luis',asiste:null},
+      {id:5,grupo:'Rosa Gómez',nombre:'Rosa Gómez',apodo:'Rosa',asiste:false}]};
 
+  // ---------- conexión ----------
   async function rpc(fn, body){
     const headers = {'Content-Type':'application/json', apikey:C.supabaseKey};
     if (C.supabaseKey.startsWith('eyJ')) headers.Authorization = 'Bearer '+C.supabaseKey;
@@ -177,9 +206,32 @@
     return r.json();
   }
   async function load(pass){
-    if (DEMO){ await new Promise(r=>setTimeout(r,200)); return DEMO_DATA; }
+    if (DEMO){ await new Promise(r=>setTimeout(r,150)); return DEMO_DATA; }
     return rpc('panel_datos',{p_clave:pass});
   }
+  async function reload(){ data = await load(clave) || data; render(); }
+
+  // misma lógica que la base de datos, para el modo demo
+  function demoImport(rows){
+    const P = data.personas;
+    rows.forEach(r => {
+      let p = P.find(x => x.grupo===r.grupo && norm(x.nombre)===norm(r.nombre));
+      if (p){ if (r.apodo) p.apodo = r.apodo; }
+      else {
+        const same = P.filter(x => norm(x.nombre)===norm(r.nombre));
+        if (same.length===1){ p = same[0]; p.grupo = r.grupo; if (r.apodo) p.apodo = r.apodo; }
+        else P.push({id:++demoId, grupo:r.grupo, nombre:r.nombre, apodo:r.apodo||null, asiste:null});
+      }
+      if (!data.invitaciones.some(i=>i.grupo===r.grupo)) data.invitaciones.push({grupo:r.grupo,codigo:'demo'+demoId+Math.random().toString(16).slice(2,6),telefono:null,mensaje:null,respondido_en:null});
+      if (r.telefono) data.invitaciones.find(i=>i.grupo===r.grupo).telefono = r.telefono;
+    });
+    demoCleanup();
+  }
+  function demoDelete(ids){ data.personas = data.personas.filter(p=>!ids.includes(p.id)); demoCleanup(); }
+  function demoCleanup(){ data.invitaciones = data.invitaciones.filter(i => data.personas.some(p=>p.grupo===i.grupo)); }
+
+  async function importar(rows){ if (DEMO) return demoImport(rows); const r = await rpc('panel_importar',{p_clave:clave,p_filas:rows}); if (!r) throw new Error('clave'); }
+  async function eliminarPersonas(ids){ if (!ids.length) return; if (DEMO) return demoDelete(ids); await rpc('panel_eliminar_personas',{p_clave:clave,p_ids:ids}); }
 
   // SheetJS (para leer y crear planillas de Excel), se carga solo cuando hace falta
   let xlsxPromise = null;
@@ -192,10 +244,7 @@
       document.head.append(s);
     });
   }
-  function downloadBlob(blob, name){
-    const a = el('a',{href:URL.createObjectURL(blob),download:name});
-    document.body.append(a); a.click(); a.remove();
-  }
+  function downloadBlob(blob, name){ const a = el('a',{href:URL.createObjectURL(blob),download:name}); document.body.append(a); a.click(); a.remove(); }
 
   // ---------- login ----------
   $('#loginForm').onsubmit = async e => {
@@ -205,21 +254,31 @@
       const d = await load($('#pass').value);
       if (!d){ $('#loginMsg').textContent = 'Contraseña incorrecta.'; return; }
       clave = $('#pass').value; try{ sessionStorage.setItem('panel', clave); }catch(_){}
-      data = d; show();
+      data = d; $('#login').hidden = true; $('#app').hidden = false; $('#title').textContent = couple; render();
     }catch(err){ $('#loginMsg').textContent = 'No se pudo conectar. Probá de nuevo.'; }
     finally{ btn.disabled = false; }
   };
   $('#logout').onclick = () => { try{ sessionStorage.removeItem('panel'); }catch(_){} location.reload(); };
-  $('#refresh').onclick = async () => { try{ data = await load(clave) || data; render(); }catch(_){} };
-
-  function show(){ $('#login').hidden = true; $('#app').hidden = false; $('#title').textContent = couple; render(); }
+  $('#refresh').onclick = () => reload().catch(()=>{});
 
   // ---------- helpers ----------
+  const norm = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+  const pila = n => String(n||'').trim().split(/\s+/)[0] || '';
   const dietaTxt = p => p.dieta==='Otra' ? (p.dieta_otra ? 'Otra: '+p.dieta_otra : 'Otra') : (p.dieta||'De todo');
   const link = i => `${SITE}/?i=${i.codigo}`;
   const fecha = s => s ? new Date(s).toLocaleDateString('es-UY',{day:'numeric',month:'short'}) : '';
-  const apodo = p => p.apodo || p.nombre.split(' ')[0];
+  const apodo = p => p.apodo || pila(p.nombre);
+  const estado = p => p.asiste===true ? 'Viene' : p.asiste===false ? 'No viene' : 'Sin responder';
+  function waPhone(t){
+    let tel = String(t||'').replace(/\D/g,'');
+    if (/^0\d{8}$/.test(tel)) tel = '598'+tel.slice(1);       // 099123456 → 59899123456
+    else if (/^9\d{7}$/.test(tel)) tel = '598'+tel;           // 99123456 (Excel borró el 0)
+    return tel;
+  }
+  // personas de una invitación, con el invitado principal primero
+  const miembros = g => data.personas.filter(p=>p.grupo===g).sort((a,b)=>(norm(b.nombre)===norm(g))-(norm(a.nombre)===norm(g)));
 
+  // ---------- pantalla ----------
   function render(){
     $('#updated').textContent = 'Actualizado ' + new Date().toLocaleString('es-UY',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
     const P = data.personas, I = data.invitaciones;
@@ -232,6 +291,44 @@
     const pct = x => P.length ? (100*x/P.length)+'%' : '0';
     $('#bar').innerHTML = `<i style="width:${pct(si)};background:var(--ok)"></i><i style="width:${pct(no)};background:var(--no)"></i><i style="width:${pct(wait)};background:#cfc9b8"></i>`;
 
+    // invitaciones
+    const q = norm($('#q').value);
+    const rows = I.filter(i => filtro==='todas' || (filtro==='faltan' ? !i.respondido_en : !!i.respondido_en))
+      .filter(i => !q || norm(i.grupo).includes(q) || P.some(p=>p.grupo===i.grupo && norm(p.nombre).includes(q)));
+    $('#rows').replaceChildren(...(rows.length ? rows.map(i => {
+      const ms = miembros(i.grupo);
+      const ppl = el('td',{class:'ppl'});
+      ms.forEach(p => {
+        const d = el('div',{}, document.createTextNode(p.nombre));
+        d.append(el('span',{class:'st '+(p.asiste===true?'si':p.asiste===false?'no':'wait'),text:estado(p)}));
+        if (p.asiste && dietaTxt(p)!=='De todo') d.append(el('span',{class:'diet',text:'· '+dietaTxt(p)}));
+        if (ms.length>1){
+          const x = el('button',{class:'x',type:'button',title:`Quitar a ${p.nombre}`,'aria-label':`Quitar a ${p.nombre}`,text:'×'});
+          x.onclick = async () => {
+            if (!confirm(`¿Quitar a ${p.nombre} de la invitación?${p.asiste!=null?'\n\nYa había respondido.':''}`)) return;
+            try{ await eliminarPersonas([p.id]); await reload(); }catch(_){ alert('No se pudo quitar. Probá de nuevo.'); }
+          };
+          d.append(x);
+        }
+        ppl.append(d);
+      });
+      const copy = el('button',{class:'ghost sm',type:'button',text:'Copiar'});
+      copy.onclick = () => navigator.clipboard?.writeText(link(i)).then(()=>{copy.textContent='Copiado';setTimeout(()=>copy.textContent='Copiar',1400)});
+      const nombres = ms.map(apodo);
+      const saludo = nombres.length>1 ? nombres.slice(0,-1).join(', ')+' y '+nombres.at(-1) : (nombres[0]||'');
+      const texto = `¡Hola ${saludo}! Nos casamos y queremos que estén. Acá está la invitación para confirmar: ${link(i)}`;
+      const wa = el('a',{class:'btn ghost sm',target:'_blank',rel:'noopener',href:`https://wa.me/${waPhone(i.telefono)}?text=${encodeURIComponent(texto)}`,text:'WhatsApp'});
+      const del = el('button',{class:'ghost sm del',type:'button',text:'Eliminar',title:'Eliminar esta invitación'});
+      del.onclick = async () => {
+        if (!confirm(`¿Eliminar la invitación de ${i.grupo}?\n\n${ms.map(p=>p.nombre).join(', ')}\n\nSe borran también sus respuestas. No se puede deshacer.`)) return;
+        del.disabled = true;
+        try{ await eliminarPersonas(ms.map(p=>p.id)); await reload(); }catch(e){ del.disabled = false; alert('No se pudo eliminar. Probá de nuevo.'); }
+      };
+      return el('tr',{}, el('td',{text:i.grupo}), ppl,
+        el('td',{text: i.respondido_en ? fecha(i.respondido_en) : '—'}),
+        el('td',{}, el('div',{class:'row-actions'}, copy, wa, del)));
+    }) : [el('tr',{}, el('td',{colspan:'4',class:'empty',text: I.length ? 'No hay invitaciones para mostrar.' : 'Todavía no hay invitados. Agregalos con "+ Agregar invitado" o desde Excel (abajo).'}))]));
+
     // cocina
     const groups = {};
     P.filter(p=>p.asiste).forEach(p => (groups[dietaTxt(p)] ||= []).push(p.nombre));
@@ -240,75 +337,102 @@
       el('b',{text:String(names.length)}), el('span',{text:d}),
       ...(d!=='De todo' ? [el('small',{text:names.join(', ')})] : []))) : [el('p',{class:'empty',text:'Todavía nadie confirmó.'})]));
 
-    // invitaciones
-    const q = $('#q').value.trim().toLowerCase();
-    const rows = I.filter(i => filtro==='todas' || (filtro==='faltan' ? !i.respondido_en : !!i.respondido_en))
-      .filter(i => !q || i.grupo.toLowerCase().includes(q) || P.some(p=>p.grupo===i.grupo && p.nombre.toLowerCase().includes(q)));
-    $('#rows').replaceChildren(...(rows.length ? rows.map(i => {
-      const ppl = el('td',{class:'ppl'});
-      P.filter(p=>p.grupo===i.grupo).forEach(p => {
-        const d = el('div',{}, document.createTextNode(p.nombre));
-        d.append(el('span',{class:'st '+(p.asiste===true?'si':p.asiste===false?'no':'wait'),text:p.asiste===true?'Viene':p.asiste===false?'No viene':'Sin responder'}));
-        if (p.asiste && dietaTxt(p)!=='De todo') d.append(el('span',{class:'diet',text:'· '+dietaTxt(p)}));
-        ppl.append(d);
-      });
-      const copy = el('button',{class:'ghost sm',type:'button',text:'Copiar'});
-      copy.onclick = () => navigator.clipboard?.writeText(link(i)).then(()=>{copy.textContent='Copiado';setTimeout(()=>copy.textContent='Copiar',1400)});
-      const nombres = P.filter(p=>p.grupo===i.grupo).map(apodo);
-      const saludo = nombres.length>1 ? nombres.slice(0,-1).join(', ')+' y '+nombres.at(-1) : (nombres[0]||'');
-      const texto = `¡Hola ${saludo}! Nos casamos y queremos que estén. Acá está la invitación para confirmar: ${link(i)}`;
-      let tel = (i.telefono||'').replace(/\D/g,'');
-      if (/^0\d{8}$/.test(tel)) tel = '598'+tel.slice(1);          // 099123456 → 59899123456
-      else if (/^9\d{7}$/.test(tel)) tel = '598'+tel;              // 99123456 (Excel borró el 0)
-      const wa = el('a',{class:'btn ghost sm',target:'_blank',rel:'noopener',href:`https://wa.me/${tel}?text=${encodeURIComponent(texto)}`,text:'WhatsApp'});
-      return el('tr',{}, el('td',{text:i.grupo}), ppl,
-        el('td',{text: i.respondido_en ? fecha(i.respondido_en) : '—'}),
-        el('td',{}, el('div',{class:'row-actions'}, copy, wa, delBtn(i))));
-    }) : [el('tr',{}, el('td',{colspan:'4',class:'empty',text:'No hay invitaciones para mostrar.'}))]));
-
     // mensajes
     const m = I.filter(i=>i.mensaje);
-    $('#msgs').replaceChildren(...(m.length ? m.map(i => el('blockquote',{}, document.createTextNode(i.mensaje), el('cite',{text:'— '+i.grupo})))
+    $('#msgs').replaceChildren(...(m.length ? m.map(i => el('blockquote',{}, document.createTextNode(i.mensaje), el('cite',{text:'— '+miembros(i.grupo).map(apodo).join(' y ')})))
       : [el('p',{class:'empty',text:'Todavía no hay mensajes.'})]));
   }
 
-  function delBtn(i){
-    const b = el('button',{class:'ghost sm del',type:'button',text:'Eliminar',title:'Eliminar esta invitación'});
-    b.onclick = async () => {
-      const quienes = data.personas.filter(p=>p.grupo===i.grupo).map(p=>p.nombre).join(', ');
-      if (!confirm(`¿Eliminar la invitación "${i.grupo}"?\n\n${quienes}\n\nSe borran también sus respuestas. No se puede deshacer.`)) return;
-      b.disabled = true;
-      try{
-        if (DEMO){ data.invitaciones = data.invitaciones.filter(x=>x.grupo!==i.grupo); data.personas = data.personas.filter(x=>x.grupo!==i.grupo); }
-        else { await rpc('panel_eliminar',{p_clave:clave,p_grupo:i.grupo}); data = await load(clave) || data; }
-        render();
-      }catch(e){ b.disabled = false; alert('No se pudo eliminar. Probá de nuevo.'); }
-    };
-    return b;
-  }
+  $('#q').oninput = () => data && render();
+  document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x===c)); filtro = c.dataset.f; render();
+  });
 
-  // ---------- cargar invitados desde planilla ----------
-  const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-  // reconoce los títulos de columna (plantilla nueva y variantes comunes)
+  // ---------- agregar invitado desde el panel ----------
+  const NUEVO = '__nuevo__';
+  $('#addBtn').onclick = () => {
+    const f = $('#addForm'); f.hidden = !f.hidden; if (f.hidden) return;
+    const sel = $('#aGrupo');
+    sel.replaceChildren(el('option',{value:NUEVO,text:'Link propio (invitación nueva)'}),
+      ...[...data.invitaciones].sort((a,b)=>a.grupo.localeCompare(b.grupo)).map(i => el('option',{value:i.grupo,text:'+1 de '+i.grupo})));
+    f.reset(); $('#addMsg').textContent = ''; $('#aTelWrap').hidden = false; $('#aNombre').focus();
+  };
+  $('#addCancel').onclick = () => { $('#addForm').hidden = true; };
+  $('#aNombre').oninput = () => { $('#aApodo').placeholder = pila($('#aNombre').value) || 'Se completa solo'; };
+  $('#aGrupo').onchange = () => { $('#aTelWrap').hidden = $('#aGrupo').value !== NUEVO; };
+  $('#addForm').onsubmit = async e => {
+    e.preventDefault();
+    const msg = $('#addMsg'), btn = e.target.querySelector('button[type=submit]');
+    const nombre = $('#aNombre').value.trim().replace(/\s+/g,' ');
+    msg.classList.add('err');
+    if (!nombre){ msg.textContent = 'Escribí el nombre completo.'; return; }
+    const ya = data.personas.find(p => norm(p.nombre)===norm(nombre));
+    if (ya){ msg.textContent = `${ya.nombre} ya está en la lista (invitación de ${ya.grupo}).`; return; }
+    const g = $('#aGrupo').value;
+    const row = {nombre, apodo: $('#aApodo').value.trim() || pila(nombre), grupo: g===NUEVO ? nombre : g, telefono: g===NUEVO ? $('#aTel').value.trim() : ''};
+    btn.disabled = true; msg.textContent = '';
+    try{
+      await importar([row]); await reload();
+      $('#addForm').reset(); $('#aApodo').placeholder = 'Se completa solo';
+      $('#addMsg').textContent = g===NUEVO ? `¡Listo! ${nombre} tiene su invitación en la lista.` : `¡Listo! ${nombre} se sumó a la invitación de ${g}.`;
+      $('#addBtn').click(); $('#addBtn').click();   // refresca la lista de invitaciones del selector
+      $('#addMsg').classList.remove('err');
+      $('#addMsg').textContent = g===NUEVO ? `¡Listo! ${nombre} tiene su invitación en la lista.` : `¡Listo! ${nombre} se sumó a la invitación de ${g}.`;
+    }catch(err){ msg.textContent = 'No se pudo agregar. Probá de nuevo.'; }
+    finally{ btn.disabled = false; }
+  };
+
+  // ---------- planilla única (descargar) ----------
+  const HEAD = ['Nombre completo','Nombre de pila','Grupo / Invitado principal','Celular del invitado principal',
+                'Asiste (no editar)','Comida (no editar)','Respondió (no editar)','Link (no editar)','Mensaje (no editar)'];
+  const VACIAS = 300;
+  function filasActuales(){
+    const out = [];
+    [...data.invitaciones].sort((a,b)=>a.grupo.localeCompare(b.grupo)).forEach(i => {
+      miembros(i.grupo).forEach((p,idx) => out.push([
+        p.nombre, apodo(p), p.grupo, idx===0 ? (i.telefono||'') : '',
+        estado(p), p.asiste ? dietaTxt(p) : '', i.respondido_en ? new Date(i.respondido_en).toLocaleString('es-UY') : '',
+        link(i), idx===0 ? (i.mensaje||'') : '']));
+    });
+    return out;
+  }
+  async function descargar(){
+    const actuales = filasActuales();
+    const nombre = `invitados-${new Date().toISOString().slice(0,10)}`;
+    try{
+      const X = await loadXLSX();
+      const aoa = [HEAD, ...actuales.map(r => r.map((v,c) => c===3 && v ? {t:'s',v:String(v)} : v))];
+      const start = aoa.length + 1;
+      for (let r = start; r < start + VACIAS; r++)
+        aoa.push(['', {t:'s',v:'',f:`IF(TRIM(A${r})="","",LEFT(TRIM(A${r}),FIND(" ",TRIM(A${r})&" ")-1))`}, {t:'s',v:'',f:`IF(TRIM(A${r})="","",TRIM(A${r}))`}]);
+      const ws = X.utils.aoa_to_sheet(aoa);
+      ws['!cols'] = [30,16,30,16,14,18,18,40,36].map(w=>({wch:w}));
+      const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, 'Invitados');
+      X.writeFile(wb, nombre + '.xlsx');
+    }catch(e){
+      const esc = v => { v = String(v); if (/^[=+\-@]/.test(v)) v = "'"+v; return /[;"\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
+      downloadBlob(new Blob(['﻿' + [HEAD, ...actuales].map(r => r.map(esc).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}), nombre + '.csv');
+    }
+  }
+  $('#dl').onclick = descargar; $('#dl2').onclick = descargar;
+
+  // ---------- planilla única (subir) ----------
   function campo(titulo){
     const t = norm(titulo);
+    if (/no editar/.test(t)) return null;
     if (/celular|telefono|whatsapp|movil|^tel\b|^cel\b/.test(t)) return 'telefono';
     if (/pila|apodo|sobrenombre|le dicen/.test(t)) return 'apodo';
-    if (/grupo|invitado principal|invitacion|^link/.test(t)) return 'grupo';
+    if (/grupo|invitado principal|invitacion/.test(t)) return 'grupo';
     if (/nombre|invitado|persona/.test(t)) return 'nombre';
     return null;
   }
   function mapRow(row){
     const out = {};
-    for (const [k,v] of Object.entries(row)){
-      const f = campo(k); const val = String(v ?? '').trim();
-      if (f && !out[f] && val) out[f] = val;
-    }
+    for (const [k,v] of Object.entries(row)){ const f = campo(k), val = String(v ?? '').trim(); if (f && !out[f] && val) out[f] = val; }
     return out;
   }
-
   function parseCSV(text){
-    text = text.replace(/^\ufeff/,'');
+    text = text.replace(/^﻿/,'');
     const first = text.split(/\r?\n/)[0] || '';
     const sep = (first.match(/;/g)||[]).length >= (first.match(/,/g)||[]).length ? ';' : ',';
     const out = []; let row = [], cell = '', q = false;
@@ -325,39 +449,6 @@
     return body.filter(r=>r.some(v=>v.trim())).map(r => Object.fromEntries(head.map((h,i)=>[h, r[i]||''])));
   }
 
-  const TPL_HEAD = ['Nombre completo','Nombre de pila','Grupo / Invitado principal','Celular del invitado principal'];
-  $('#tpl').onclick = async () => {
-    try{
-      const X = await loadXLSX();
-      const FILAS = 400;
-      const aoa = [TPL_HEAD];
-      for (let r=2; r<=FILAS+1; r++) aoa.push(['', {t:'s', v:'', f:`IF(TRIM(A${r})="","",LEFT(TRIM(A${r}),FIND(" ",TRIM(A${r})&" ")-1))`}, {t:'s', v:'', f:`IF(TRIM(A${r})="","",TRIM(A${r}))`}, '']);
-      const ws = X.utils.aoa_to_sheet(aoa);
-      ws['!cols'] = [{wch:30},{wch:18},{wch:32},{wch:30}];
-      const ayuda = X.utils.aoa_to_sheet([
-        ['Cómo completar la planilla'],[],
-        ['1. Escribí el Nombre completo de cada invitado (una fila por persona).'],
-        ['2. Nombre de pila se completa solo con la primera palabra. Cambialo si le dicen distinto: es el nombre que aparece en la invitación ("¿Ale viene?").'],
-        ['3. Grupo / Invitado principal se completa solo con el mismo nombre: cada persona tiene su propio link.'],
-        ['   Para un +1, borrá lo que aparece y escribí el Nombre completo de su invitado principal, exactamente igual. Así comparten el mismo link.'],
-        ['4. Celular del invitado principal es opcional (para mandar el link por WhatsApp).'],
-        ['5. Guardá y subí el archivo en el panel.'],[],
-        ['Ejemplo:'],
-        TPL_HEAD,
-        ['Alejandra Ripoll','Ale','Alejandra Ripoll','099123456'],
-        ['Joaquín Domínguez','Negro','Alejandra Ripoll',''],
-        ['Rosa Gómez','Rosa','Rosa Gómez','098765432'],[],
-        ['Resultado: un link para Ale y Negro (cada uno confirma por separado) y otro link para Rosa.']]);
-      ayuda['!cols'] = [{wch:30},{wch:18},{wch:32},{wch:30}];
-      const wb = X.utils.book_new();
-      X.utils.book_append_sheet(wb, ws, 'Invitados');
-      X.utils.book_append_sheet(wb, ayuda, 'Cómo completar');
-      X.writeFile(wb, 'plantilla-invitados.xlsx');
-    }catch(e){
-      downloadBlob(new Blob(['\ufeff'+TPL_HEAD.join(';')+'\r\n'],{type:'text/csv'}),'plantilla-invitados.csv');
-    }
-  };
-
   $('#file').onchange = async e => {
     const f = e.target.files[0]; e.target.value = '';
     if (!f) return;
@@ -372,81 +463,65 @@
       }
       rows = rows.map(mapRow).filter(r=>r.nombre);
     }catch(err){ box.replaceChildren(el('p',{class:'warn',text:'No se pudo leer el archivo. Probá guardarlo como .xlsx o .csv.'})); return; }
-    if (!rows.length){ box.replaceChildren(el('p',{class:'warn',text:'No encontré invitados. La planilla tiene que tener una columna "Nombre" en la primera fila.'})); return; }
+    if (!rows.length){ box.replaceChildren(el('p',{class:'warn',text:'No encontré invitados. La planilla tiene que tener la columna "Nombre completo" en la primera fila.'})); return; }
 
-    rows.forEach(r => { if (!r.grupo) r.grupo = r.nombre; if (!r.apodo) r.apodo = r.nombre.split(/\s+/)[0]; });
-    const existe = r => data.personas.some(p => p.grupo===r.grupo && norm(p.nombre)===norm(r.nombre));
-    const nuevos = rows.filter(r=>!existe(r));
-    const grupos = new Set(rows.map(r=>r.grupo));
-    const gruposNuevos = [...grupos].filter(g => !data.invitaciones.some(i=>i.grupo===g));
+    // normalizar y quitar repetidos dentro de la misma planilla
+    const vistos = new Set();
+    rows = rows.map(r => ({nombre:r.nombre.replace(/\s+/g,' '), apodo:r.apodo||pila(r.nombre), grupo:(r.grupo||r.nombre).replace(/\s+/g,' '), telefono:r.telefono||''}))
+               .filter(r => { const k = norm(r.nombre); if (vistos.has(k)) return false; vistos.add(k); return true; });
 
-    const nombres = new Set([...rows.map(r=>norm(r.nombre)), ...data.personas.map(p=>norm(p.nombre)), ...data.invitaciones.map(i=>norm(i.grupo))]);
-    const huerfanos = rows.filter(r => !nombres.has(norm(r.grupo)));
-    const tbody = el('tbody');
-    rows.slice(0,12).forEach(r => tbody.append(el('tr',{}, el('td',{text:r.grupo}), el('td',{text:r.nombre}), el('td',{text:r.apodo||r.nombre.split(' ')[0]}), el('td',{text:r.telefono||''}),
-      el('td',{text: existe(r) ? 'Ya estaba' : 'Nuevo'}))));
-    const table = el('table',{}, el('thead',{}, el('tr',{}, ...['Invitado principal','Nombre completo','Nombre de pila','Celular',''].map(t=>el('th',{text:t})))), tbody);
-    const go = el('button',{type:'button',text:`Cargar ${nuevos.length} invitado${nuevos.length===1?'':'s'}`});
+    // comparar con lo que ya está (misma lógica que la base de datos)
+    const P = data.personas, usados = new Set();
+    rows.forEach(r => {
+      let p = P.find(x => x.grupo===r.grupo && norm(x.nombre)===norm(r.nombre));
+      if (p){ r.estado = (r.apodo && r.apodo!==apodo(p)) ? 'Cambia nombre de pila' : 'Sin cambios'; usados.add(p.id); return; }
+      const same = P.filter(x => norm(x.nombre)===norm(r.nombre));
+      if (same.length===1){ r.estado = 'Cambia de invitación'; r.antes = same[0].grupo; usados.add(same[0].id); return; }
+      r.estado = 'Nuevo';
+    });
+    const faltan = P.filter(p => !usados.has(p.id));
+    const cuenta = s => rows.filter(r=>r.estado===s).length;
+    const cambios = rows.filter(r => r.estado!=='Sin cambios');
+    const nombresOk = new Set([...rows.map(r=>norm(r.nombre)), ...P.map(p=>norm(p.nombre)), ...data.invitaciones.map(i=>norm(i.grupo))]);
+    const huerfanos = rows.filter(r => !nombresOk.has(norm(r.grupo)));
+
+    const parts = [el('p',{class:'sum',text:`${rows.length} personas en la planilla · Nuevas: ${cuenta('Nuevo')} · Cambian de invitación: ${cuenta('Cambia de invitación')} · Sin cambios: ${cuenta('Sin cambios')}`})];
+    if (cambios.length){
+      const tbody = el('tbody');
+      cambios.slice(0,15).forEach(r => tbody.append(el('tr',{}, el('td',{text:r.nombre}), el('td',{text:r.apodo}),
+        el('td',{text: r.grupo===r.nombre ? 'Link propio' : '+1 de '+r.grupo}),
+        el('td',{text: r.estado + (r.antes ? ` (antes: ${r.antes})` : '')}))));
+      parts.push(el('table',{}, el('thead',{}, el('tr',{}, ...['Nombre completo','Nombre de pila','Invitación','Cambio'].map(t=>el('th',{text:t})))), tbody));
+      if (cambios.length>15) parts.push(el('p',{class:'muted',text:`… y ${cambios.length-15} cambios más`}));
+    }
+    if (huerfanos.length) parts.push(el('p',{class:'warn',text:`Ojo: el invitado principal no coincide con ningún nombre de la lista (¿está bien escrito?): ${huerfanos.slice(0,6).map(r=>r.nombre+' → '+r.grupo).join(' · ')}`}));
+
+    let borrar = false;
+    if (faltan.length){
+      const opt = (v,t,checked) => { const id='falt-'+v; const i=el('input',{type:'radio',name:'faltan',id,value:v}); i.checked=checked; i.onchange=()=>{ borrar = v==='borrar'; }; return el('label',{for:id,class:'radio'}, i, document.createTextNode(' '+t)); };
+      parts.push(el('div',{class:'missing'},
+        el('p',{class:'sum',text:`${faltan.length} ${faltan.length===1?'persona está':'personas están'} en el panel pero no en la planilla:`}),
+        el('p',{class:'muted',text: faltan.slice(0,20).map(p => p.nombre + (p.asiste!=null ? ' (ya respondió)' : '')).join(', ') + (faltan.length>20 ? ` y ${faltan.length-20} más` : '')}),
+        opt('dejar','Dejarlas en la lista',true), opt('borrar',`Eliminarlas (${faltan.length})`,false)));
+    }
+
+    const go = el('button',{type:'button',text:'Guardar cambios'});
     const cancel = el('button',{class:'ghost',type:'button',text:'Cancelar'});
     cancel.onclick = () => box.replaceChildren();
-    if (!nuevos.length) go.textContent = 'Actualizar apodos y teléfonos';
+    if (!cambios.length && !faltan.length){ parts.push(el('p',{class:'ok-msg',text:'La planilla coincide con lo que ya está en el panel. No hay nada para cambiar.'})); parts.push(el('div',{class:'actions'}, cancel)); box.replaceChildren(...parts); cancel.textContent='Cerrar'; return; }
     go.onclick = async () => {
+      if (borrar && !confirm(`Se van a eliminar ${faltan.length} ${faltan.length===1?'persona':'personas'} y sus respuestas. ¿Seguro?`)) return;
       go.disabled = true; cancel.disabled = true;
       try{
-        let res;
-        if (DEMO){
-          rows.forEach(r => {
-            if (!data.invitaciones.some(i=>i.grupo===r.grupo)) data.invitaciones.push({grupo:r.grupo,codigo:'demo'+Math.random().toString(16).slice(2,8),telefono:r.telefono||null,mensaje:null,respondido_en:null});
-            if (!existe(r)) data.personas.push({grupo:r.grupo,nombre:r.nombre,apodo:r.apodo||null,asiste:null});
-          });
-          res = {agregadas:nuevos.length};
-        } else {
-          res = await rpc('panel_importar',{p_clave:clave,p_filas:rows});
-          if (!res) throw new Error('clave');
-          data = await load(clave) || data;
-        }
-        render();
-        box.replaceChildren(el('p',{class:'ok-msg',text: res.agregadas===1 ? '¡Listo! Se cargó 1 invitado. Su link ya está en la lista de abajo.' : `¡Listo! Se cargaron ${res.agregadas} invitados. Sus links ya están en la lista de abajo.`}));
-      }catch(err){ go.disabled = false; cancel.disabled = false; box.append(el('p',{class:'warn',text:'No se pudo cargar. Probá de nuevo.'})); }
+        if (cambios.length || rows.some(r=>r.telefono)) await importar(rows);
+        if (borrar) await eliminarPersonas(faltan.map(p=>p.id));
+        await reload();
+        const res = [`${cuenta('Nuevo')} nuevas`, `${cuenta('Cambia de invitación')} cambiaron de invitación`]; if (borrar) res.push(`${faltan.length} eliminadas`);
+        box.replaceChildren(el('p',{class:'ok-msg',text:`¡Listo! ${res.join(' · ')}. La lista de invitaciones ya está actualizada.`}));
+      }catch(err){ go.disabled = false; cancel.disabled = false; box.append(el('p',{class:'warn',text:'No se pudo guardar. Probá de nuevo.'})); }
     };
-    box.replaceChildren(
-      el('p',{class:'sum',text:`${rows.length} personas en ${grupos.size} invitaciones · Nuevas: ${nuevos.length} · Ya estaban: ${rows.length-nuevos.length} · Links nuevos: ${gruposNuevos.length}`}),
-      table, ...(rows.length>12 ? [el('p',{class:'muted',text:`… y ${rows.length-12} más`})] : []),
-      ...(huerfanos.length ? [el('p',{class:'warn',text:`Ojo: en ${huerfanos.length===1?'esta fila':'estas filas'} el invitado principal no coincide con ningún nombre de la lista (¿está bien escrito?): ${huerfanos.slice(0,5).map(r=>r.nombre+' → '+r.grupo).join(' · ')}`})] : []),
-      el('div',{class:'actions',style:'margin-top:12px'}, go, cancel));
-  };
-
-  $('#q').oninput = () => data && render();
-  document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
-    document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x===c)); filtro = c.dataset.f; render();
-  });
-
-  // ---------- descargar respuestas (Excel) ----------
-  $('#csv').onclick = async () => {
-    const I = Object.fromEntries(data.invitaciones.map(i=>[i.grupo,i]));
-    const head = ['Invitación (invitado principal)','Nombre completo','Nombre de pila','Asiste','Comida','Respondió','Celular','Link','Mensaje'];
-    const lines = data.personas.map(p => { const i = I[p.grupo]||{}; return [
-      p.grupo, p.nombre, p.apodo||'', p.asiste===true?'Sí':p.asiste===false?'No':'Sin responder',
-      p.asiste ? dietaTxt(p) : '', i.respondido_en ? new Date(i.respondido_en).toLocaleString('es-UY') : '',
-      i.telefono||'', i.codigo ? link(i) : '', i.mensaje||'' ]; });
-    const fecha = new Date().toISOString().slice(0,10);
-    try{
-      const X = await loadXLSX();
-      const ws = X.utils.aoa_to_sheet([head, ...lines]);
-      ws['!cols'] = [22,26,12,14,18,18,14,44,40].map(w=>({wch:w}));
-      ws['!autofilter'] = {ref: `A1:I${lines.length+1}`};
-      const P = data.personas, si = P.filter(p=>p.asiste===true);
-      const cocina = {}; si.forEach(p => cocina[dietaTxt(p)] = (cocina[dietaTxt(p)]||0)+1);
-      const ws2 = X.utils.aoa_to_sheet([
-        ['Resumen',''],['Invitados',P.length],['Vienen',si.length],['No vienen',P.filter(p=>p.asiste===false).length],
-        ['Sin responder',P.filter(p=>p.asiste==null).length],[],['Para la cocina',''], ...Object.entries(cocina)]);
-      ws2['!cols'] = [{wch:28},{wch:10}];
-      const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, 'Invitados'); X.utils.book_append_sheet(wb, ws2, 'Resumen');
-      X.writeFile(wb, `invitados-${fecha}.xlsx`);
-    }catch(e){
-      const esc = v => { v = String(v); if (/^[=+\-@]/.test(v)) v = "'"+v; return /[;"\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
-      downloadBlob(new Blob(['\ufeff' + [head, ...lines].map(r => r.map(esc).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}), `invitados-${fecha}.csv`);
-    }
+    parts.push(el('div',{class:'actions',style:'margin-top:12px'}, go, cancel));
+    box.replaceChildren(...parts);
   };
 
   // ---------- inicio ----------
