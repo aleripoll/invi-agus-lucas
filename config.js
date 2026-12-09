@@ -24,6 +24,8 @@ window.CONFIG = {
   },
 
   vestimenta: "Formal",
+  // Aclaración debajo de la vestimenta ("" para ocultar)
+  vestimentaNota: "Te pedimos no usar blanco, amarillo pastel, champagne ni nude: los tonos claros los reservamos para los novios. ♡",
 
   // Regalos (dejá la lista vacía [] para ocultar la sección)
   regalos: [
@@ -32,7 +34,7 @@ window.CONFIG = {
   ],
 
   // Fecha límite para confirmar (texto libre, "" para ocultar)
-  confirmarHasta: "Confirmá antes del 6 de febrero",
+  confirmarHasta: "Confirmá antes del 20 de febrero",
 
   // Cronograma: solo los momentos que quieras mostrar (ideal hasta 4).
   // icono: copas, anillos, cena, baile, torta o luna.
@@ -54,6 +56,6 @@ window.CONFIG = {
   fraseAutor: "",
 
   // ---- Supabase (ver LEEME.md). Si queda vacío, el sitio funciona en modo demo.
-   supabaseUrl: "https://qyoqulgrjwulfrweplpx.supabase.co",
-  supabaseKey: "sb_publishable_SDOvxobCaHcIDBi0aiJTwA_xVuGhIvg"
+  supabaseUrl: "https://qyoqulgrjwulfrweplpx.supabase.co",
+  supabaseKey: "sb_publishable_SDOvxobCaHcIDBi0aiJTwA_xVuGhIvg"   // clave "publishable" (pública, NO la secreta)
 };

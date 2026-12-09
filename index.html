@@ -10,17 +10,17 @@
 <meta property="og:image" content="img/foto2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <style>
   :root{
     --paper:#f3f2ee; --card:#faf9f6; --ink:#2b3324; --ink-soft:#5b6352; --line:#2b332433;
-    --display:"Cormorant SC", Georgia, serif; --body:"Cormorant Garamond", Georgia, serif;
+    --display:"Patrick Hand", "Segoe Print", "Comic Sans MS", cursive; --body:"Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    font-family:var(--body); color:var(--ink); font-size:19px; line-height:1.5;
+    font-family:var(--body); color:var(--ink); font-size:20px; line-height:1.45;
     background-color:var(--paper);
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.4 0 0 0 0 0.38 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     -webkit-font-smoothing:antialiased;
@@ -28,7 +28,7 @@
   main{max-width:560px;margin:0 auto;padding:0 22px 40px;position:relative;overflow:hidden}
   section{padding:46px 0;text-align:center;position:relative}
   section + section{border-top:1px solid var(--line)}
-  h2{font-family:var(--display);font-weight:500;font-size:30px;letter-spacing:.04em;margin-bottom:14px}
+  h2{font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:.04em;margin-bottom:14px}
   .eyebrow{font-family:var(--display);font-size:15px;letter-spacing:.22em;color:var(--ink-soft)}
   p.small{font-size:17px;color:var(--ink-soft)}
   a{color:inherit}
@@ -36,8 +36,8 @@
   /* ---------- portada ---------- */
   .hero{padding-top:70px;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center}
   .hero .kicker{font-family:var(--display);font-size:30px;letter-spacing:.03em}
-  .names{font-family:var(--display);font-weight:500;line-height:.95;margin:18px 0 16px;font-size:clamp(58px,17vw,92px);letter-spacing:.02em}
-  .names .amp{display:block;font-family:var(--body);font-style:italic;font-weight:400;font-size:.55em;margin:6px 0}
+  .names{font-family:var(--display);font-weight:400;line-height:.95;margin:18px 0 16px;font-size:clamp(58px,17vw,92px);letter-spacing:.02em}
+  .names .amp{display:block;font-family:var(--body);font-style:normal;font-weight:400;font-size:.55em;margin:6px 0}
   .date{font-family:var(--display);font-size:22px;letter-spacing:.08em}
   .place{font-family:var(--display);font-size:20px;letter-spacing:.05em;color:var(--ink-soft);margin-top:4px}
 
@@ -56,7 +56,7 @@
 
   .countdown{display:flex;gap:10px;justify-content:center;margin-top:0}
   .countdown div{min-width:66px;padding:10px 6px;border:1px solid var(--line);background:#faf9f680}
-  .countdown b{display:block;font-family:var(--display);font-weight:500;font-size:30px;line-height:1}
+  .countdown b{display:block;font-family:var(--display);font-weight:400;font-size:30px;line-height:1}
   .countdown span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
 
   .btn{display:inline-block;margin-top:26px;font-family:var(--display);font-size:17px;letter-spacing:.18em;
@@ -66,7 +66,7 @@
 
   /* ---------- bloques ---------- */
   .venue + .venue{margin-top:34px}
-  .venue h3{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:.24em;color:var(--ink-soft)}
+  .venue h3{font-family:var(--display);font-weight:400;font-size:16px;letter-spacing:.24em;color:var(--ink-soft)}
   .venue .name{font-family:var(--display);font-size:28px;margin:4px 0 2px}
   .venue .btn{margin-top:14px;padding:10px 20px;font-size:15px}
   .icon{width:46px;height:46px;margin:0 auto 10px;display:block}
@@ -78,8 +78,8 @@
   form{text-align:left;margin-top:26px;display:grid;gap:22px}
   .person{border:1px solid var(--line);background:#faf9f6aa;padding:20px 18px 22px;display:grid;gap:16px}
   .person .count{font-family:var(--display);font-size:13px;letter-spacing:.24em;color:var(--ink-soft)}
-  .person .full{font-family:var(--display);font-weight:600;font-size:26px;line-height:1.1;margin-top:-10px}
-  label.q,.q{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:.03em;display:block;margin-bottom:8px}
+  .person .full{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1;margin-top:-10px}
+  label.q,.q{font-family:var(--display);font-weight:400;font-size:18px;letter-spacing:.03em;display:block;margin-bottom:8px}
   .hint{font-size:16px;color:var(--ink-soft);margin:-6px 0 10px}
   .opts{display:grid;gap:10px}
   .opts.two{grid-template-columns:1fr 1fr}
@@ -111,7 +111,7 @@
   .route .dot{fill:var(--ink)}
   .route .end{fill:none;stroke:var(--ink);stroke-width:1.5}
   .stops{display:grid;gap:6px;margin-top:2px}
-  .stops .h{font-family:var(--display);font-size:26px;line-height:1;font-weight:500}
+  .stops .h{font-family:var(--display);font-size:26px;line-height:1;font-weight:400}
   .stops .t{font-family:var(--display);font-size:13px;letter-spacing:.2em;margin-top:5px}
   .stops .x{font-size:15px;line-height:1.3;color:var(--ink-soft);font-style:italic;margin-top:4px}
 
@@ -125,7 +125,7 @@
   .results li:last-child{border-bottom:0}
   .results img,.results .ph{width:44px;height:44px;object-fit:cover;flex:none;background:#e9e7df}
   .results .info{flex:1;min-width:0;line-height:1.25}
-  .results .info b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .results .info b{display:block;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .results .info span{font-size:15px;color:var(--ink-soft);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .results button{font-family:var(--display);font-size:13px;letter-spacing:.12em;border:1px solid var(--ink);background:none;color:var(--ink);padding:6px 10px;cursor:pointer;flex:none}
   .results button.ok{background:var(--ink);color:var(--paper)}
@@ -142,6 +142,14 @@
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
   .demo-badge{position:fixed;bottom:10px;left:10px;font:13px/1.2 system-ui,sans-serif;background:#2b3324;color:#fff;padding:6px 10px;opacity:.75;z-index:9}
+  .rack{display:block;width:150px;height:auto;margin:0 auto 6px}
+  .rack .rod line{stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+  .rack .rod circle{fill:var(--ink)}
+  .rack .hang path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .rack .fill{fill:var(--ink)}
+  .rack .det path{fill:none;stroke:var(--paper);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .rack .dot{fill:var(--paper)}
+  .dress-note{max-width:400px;margin:12px auto 0;font-size:18px;color:var(--ink-soft)}
 </style>
 </head>
 <body>
@@ -188,9 +196,18 @@
 
   <!-- VESTIMENTA -->
   <section id="dress" class="reveal">
-    <svg class="icon doodle" style="position:static" viewBox="0 0 48 48"><path d="M17 5l7 7 7-7M17 5l-9 6 4 9 5-3v26h14V17l5 3 4-9-9-6"/></svg>
+    <svg class="rack" viewBox="0 0 200 190" aria-hidden="true">
+      <g class="rod"><line x1="30" y1="24" x2="170" y2="24"/><circle cx="26" cy="24" r="7"/><circle cx="174" cy="24" r="7"/></g>
+      <g class="hang"><path d="M68 44v-7a5 5 0 1 1 5-5"/><path d="M46 58l22-14 22 14"/><path d="M134 44v-7a5 5 0 1 1 5-5"/><path d="M112 58l22-14 22 14"/></g>
+      <path class="fill" d="M51 58l12-5 5 17 5-17 12 5 9 14 3 62h-11l-2-46v50H52V88l-2 46H39l3-62z"/>
+      <g class="det"><path d="M63 53l5 38 5-38"/><path d="M68 91v45"/><path d="M55 108h9M76 108h9"/><path d="M78 66h6"/></g>
+      <circle class="dot" cx="71" cy="99" r="1.8"/>
+      <path class="fill" d="M123 58l3 18c5 4 11 4 16 0l3-18 2 1-2 19-1 20 20 78h-62l20-78-1-20-2-19z"/>
+      <g class="det"><path d="M125 98h18"/><path d="M137 100l-6 76"/></g>
+    </svg>
     <h2>Vestimenta</h2>
     <p id="dressText"></p>
+    <p class="dress-note" id="dressNote"></p>
   </section>
 
   <!-- REGALOS -->
@@ -243,6 +260,7 @@
   $('#dateText').textContent = C.fechaTexto;
   $('#heroPlace').textContent = `${C.fiesta.hora.replace(' h',' hs')} · ${C.fiesta.lugar}`;
   $('#dressText').textContent = C.vestimenta;
+  if (C.vestimentaNota) $('#dressNote').textContent = C.vestimentaNota; else $('#dressNote').remove();
   $('#sig').textContent = `${C.novia} & ${C.novio} · ${C.fechaTexto}`;
   if (C.frase){ $('#quote').textContent = `«${C.frase}»`; $('#quoteAuthor').textContent = C.fraseAutor||''; }
 
@@ -447,6 +465,9 @@
 
   function showForm(){
     const solo = inv.personas.length===1;
+    // el invitado principal va primero (si la base no lo marca, se toma el primero)
+    if (!inv.personas.some(p=>p.principal)) inv.personas[0].principal = true;
+    inv.personas.sort((a,b)=>(b.principal?1:0)-(a.principal?1:0));
     const f = el('form',{novalidate:''});
     inv.personas.forEach((p,idx) => {
       const n = apodo(p), k = 'p'+p.id;
@@ -454,15 +475,16 @@
       if (!solo) card.append(el('p',{class:'count',text:`${idx+1} DE ${inv.personas.length}`}));
       card.append(el('p',{class:'full',text:p.nombre}));
 
-      const qa = el('div',{}, el('p',{class:'q',text: solo ? '¿Venís?' : `¿${n} viene?`}),
-        el('div',{class:'opts'},
-          radio(k+'a','si', solo ? 'Sí, voy' : 'Sí, viene', p.asiste===true),
-          radio(k+'a','no', solo ? 'No puedo ir' : 'No puede venir', p.asiste===false)));
+      const yo = !!p.principal;   // el principal responde en primera persona; los +1, en tercera
+      const opts = el('div',{class:'opts',role:'radiogroup','aria-label': yo ? '¿Venís?' : `¿${n} viene?`},
+          radio(k+'a','si', yo ? 'Voy' : 'Sí, viene', p.asiste===true),
+          radio(k+'a','no', yo ? 'No puedo ir' : 'No puede venir', p.asiste===false));
+      const qa = yo ? el('div',{}, opts) : el('div',{}, el('p',{class:'q',text:`¿${n} viene?`}), opts);
       const dietOpts = el('div',{class:'opts two'});
-      DIETAS.forEach((d,i) => dietOpts.append(radio(k+'d', d, d, (p.dieta||'De todo')===d, i===DIETAS.length-1?'wide':'')));
+      DIETAS.forEach((d,i) => dietOpts.append(radio(k+'d', d, d==='De todo' ? 'Ninguno' : d, (p.dieta||'De todo')===d, i===DIETAS.length-1?'wide':'')));
       const otra = el('input',{type:'text',maxlength:'300',placeholder:'Contanos cuál (alergias, etc.)'});
       otra.value = p.dieta_otra||''; otra.className='otra';
-      const qd = el('div',{class:'diet'}, el('p',{class:'q',text: solo ? '¿Comés de todo?' : `¿${n} come de todo?`}),
+      const qd = el('div',{class:'diet'}, el('p',{class:'q',text: yo ? '¿Algún requisito alimenticio?' : `¿${n} tiene algún requisito alimenticio?`}),
         el('p',{class:'hint',text:'Para avisarle a la cocina.'}), dietOpts, otra);
       card.append(qa, qd);
 
@@ -488,10 +510,10 @@
       for (const card of f.querySelectorAll('.person')){
         const id = +card.dataset.id, p = inv.personas.find(x=>x.id===id), k='p'+id;
         const a = card.querySelector(`[name=${k}a]:checked`);
-        if (!a){ msg.textContent = solo ? 'Contanos si venís.' : `Falta contarnos si ${apodo(p)} viene.`; card.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+        if (!a){ msg.textContent = p.principal ? 'Contanos si venís.' : `Falta contarnos si ${apodo(p)} viene.`; card.scrollIntoView({behavior:'smooth',block:'center'}); return; }
         const d = card.querySelector(`[name=${k}d]:checked`).value;
         const otra = card.querySelector('.otra').value.trim();
-        if (a.value==='si' && d==='Otra' && !otra){ msg.textContent = `Contanos qué come ${solo?'':apodo(p)}`.trim()+'.'; card.querySelector('.otra').focus(); return; }
+        if (a.value==='si' && d==='Otra' && !otra){ msg.textContent = p.principal ? 'Contanos cuál es tu requisito alimenticio.' : `Contanos cuál es el requisito alimenticio de ${apodo(p)}.`; card.querySelector('.otra').focus(); return; }
         resp.push({id, asiste:a.value==='si', dieta:a.value==='si'?d:null, dieta_otra:a.value==='si'&&d==='Otra'?otra:null});
       }
       btn.disabled = true;
