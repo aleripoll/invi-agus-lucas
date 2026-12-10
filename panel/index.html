@@ -317,7 +317,8 @@
       copy.onclick = () => navigator.clipboard?.writeText(link(i)).then(()=>{copy.textContent='Copiado';setTimeout(()=>copy.textContent='Copiar',1400)});
       const nombres = ms.map(apodo);
       const saludo = nombres.length>1 ? nombres.slice(0,-1).join(', ')+' y '+nombres.at(-1) : (nombres[0]||'');
-      const texto = `¡Hola ${saludo}! Nos casamos y queremos que estén. Acá está la invitación para confirmar: ${link(i)}`;
+      const MSJ = C.mensajeWhatsApp || '¡Hola {nombres}! Nos casamos y queremos que estén. Acá está la invitación para confirmar: {link}';
+      const texto = MSJ.replace(/\{nombres\}/g, saludo).replace(/\{link\}/g, link(i));
       const wa = el('a',{class:'btn ghost sm',target:'_blank',rel:'noopener',href:`https://wa.me/${waPhone(i.telefono)}?text=${encodeURIComponent(texto)}`,text:'WhatsApp'});
       const del = el('button',{class:'ghost sm del',type:'button',text:'Eliminar',title:'Eliminar esta invitación'});
       del.onclick = async () => {
