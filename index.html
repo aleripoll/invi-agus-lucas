@@ -10,13 +10,17 @@
 <meta property="og:image" content="img/foto2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Bellefair&family=Parisienne&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/LetraAgusLucas-Regular.woff" as="font" type="font/woff" crossorigin>
 <script src="config.js"></script>
+<script>if ((window.CONFIG||{}).tipografia === 'patrick') document.documentElement.classList.add('tipo-patrick');</script>
 <style>
+  @font-face{font-family:"Letra Agus y Lucas";src:url("fonts/LetraAgusLucas-Regular.woff") format("woff"),url("fonts/LetraAgusLucas-Regular.ttf") format("truetype");font-display:swap}
   :root{
     --paper:#f3f2ee; --card:#faf9f6; --ink:#2b3324; --ink-soft:#5b6352; --line:#2b332433;
-    --display:"Patrick Hand", "Segoe Print", "Comic Sans MS", cursive; --body:"Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
+    --display:"Letra Agus y Lucas", "Patrick Hand", "Segoe Print", cursive; --body:"Letra Agus y Lucas", "Patrick Hand", "Segoe Print", cursive;
   }
+  html.tipo-patrick{--display:"Patrick Hand", "Segoe Print", cursive; --body:"Patrick Hand", "Segoe Print", cursive}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
@@ -36,8 +40,9 @@
   /* ---------- portada ---------- */
   .hero{padding-top:70px;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center}
   .hero .kicker{font-family:var(--display);font-size:30px;letter-spacing:.03em}
-  .names{font-family:var(--display);font-weight:400;line-height:.95;margin:18px 0 16px;font-size:clamp(58px,17vw,92px);letter-spacing:.02em}
-  .names .amp{display:block;font-family:var(--body);font-style:normal;font-weight:400;font-size:.55em;margin:6px 0}
+  .names{font-family:"Bellefair", "Cormorant Garamond", Georgia, serif;font-weight:400;line-height:.95;margin:20px 0 18px;font-size:clamp(46px,13.5vw,76px);letter-spacing:.12em;text-transform:uppercase}
+  .names .ini{font-size:1.22em;line-height:.8}
+  .names .amp{display:block;font-family:"Parisienne", "Great Vibes", cursive;font-style:normal;font-weight:400;font-size:.95em;line-height:1;letter-spacing:0;text-transform:none;margin:.02em 0 .04em}
   .date{font-family:var(--display);font-size:22px;letter-spacing:.08em}
   .place{font-family:var(--display);font-size:20px;letter-spacing:.05em;color:var(--ink-soft);margin-top:4px}
 
@@ -255,7 +260,9 @@
   const code = (new URLSearchParams(location.search).get('i') || '').trim().slice(0,40);
 
   // ---------- contenido estático ----------
-  $('#n1').textContent = C.novia; $('#n2').textContent = C.novio;
+  // inicial más grande que el resto del nombre
+  const conInicial = (id, nombre) => { const t = String(nombre||''); $(id).replaceChildren(el('span',{class:'ini',text:t.charAt(0)}), document.createTextNode(t.slice(1))); };
+  conInicial('#n1', C.novia); conInicial('#n2', C.novio);
   document.title = `${C.novia} & ${C.novio} · ¡Nos casamos!`;
   $('#dateText').textContent = C.fechaTexto;
   $('#heroPlace').textContent = `${C.fiesta.hora.replace(' h',' hs')} · ${C.fiesta.lugar}`;
