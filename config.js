@@ -39,14 +39,14 @@ window.CONFIG = {
   ],
 
   // Fecha límite para confirmar (texto libre, "" para ocultar)
-  confirmarHasta: "Confirmá antes del 20 de febrero",
+  confirmarHasta: "Por favor confirmar antes del 20 de febrero",
 
   // Cronograma: solo los momentos que quieras mostrar (ideal hasta 4).
   // icono: copas, anillos, disco, torta, botella o ramo (dibujos del save the date). También: cena, baile, luna.
   cronograma: [
     { hora: "17:00", titulo: "Bienvenida", icono: "copas",   texto: "Te esperamos para empezar a celebrar." },
     { hora: "17:30", titulo: "Ceremonia",  icono: "anillos", texto: "Empieza puntual: no te pierdas el sí." },
-    { hora: "03:00", titulo: "Cierre",     icono: "disco",    texto: "Nos despedimos con el corazón lleno." }   // ← poné la hora real de cierre
+    { hora: "03:00", titulo: "Cierre",     icono: "disco",    texto: "Nos despedimos ♡." }
   ],
 
   // ---- Spotify (ver LEEME.md)
