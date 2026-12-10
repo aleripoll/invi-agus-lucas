@@ -2,6 +2,11 @@
 //  DATOS DE LA INVITACIÓN — editá solo este archivo
 // =====================================================
 window.CONFIG = {
+  // Tipografía: "propia" (la letra a mano de las fotos) o "patrick" (Patrick Hand)
+  tipografia: "propia",
+  // Flores de verano y fondo cálido (prueba estética): true o false
+  flores: true,
+
   // Nombres (como aparecen en la portada)
   novia: "Agus",
   novio: "Lucas",
@@ -37,11 +42,11 @@ window.CONFIG = {
   confirmarHasta: "Confirmá antes del 20 de febrero",
 
   // Cronograma: solo los momentos que quieras mostrar (ideal hasta 4).
-  // icono: copas, anillos, cena, baile, torta o luna.
+  // icono: copas, anillos, disco, torta, botella o ramo (dibujos del save the date). También: cena, baile, luna.
   cronograma: [
     { hora: "17:00", titulo: "Bienvenida", icono: "copas",   texto: "Te esperamos para empezar a celebrar." },
     { hora: "17:30", titulo: "Ceremonia",  icono: "anillos", texto: "Empieza puntual: no te pierdas el sí." },
-    { hora: "03:00", titulo: "Cierre",     icono: "luna",    texto: "Nos despedimos con el corazón lleno." }   // ← poné la hora real de cierre
+    { hora: "03:00", titulo: "Cierre",     icono: "disco",    texto: "Nos despedimos con el corazón lleno." }   // ← poné la hora real de cierre
   ],
 
   // ---- Spotify (ver LEEME.md)
