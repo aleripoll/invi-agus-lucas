@@ -44,7 +44,7 @@ window.CONFIG = {
     titulo: "Confirmar asistencia",
     sinLink: "Para confirmar, abrí el link personal que te enviamos por WhatsApp.",
     saludo: "¡Hola, {nombres}!",
-    paraUno: "Este link es para {cantidad} personas.",
+    paraUno: "Este link es para 1 persona.",
     paraVarios: "Este link es para {cantidad} personas.",
     principalSi: "Voy",                       // invitado principal
     principalNo: "No puedo ir",
