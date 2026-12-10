@@ -50,7 +50,7 @@
   .date{font-family:var(--display);font-size:22px;letter-spacing:.08em}
   .place{font-family:var(--display);font-size:20px;letter-spacing:.05em;color:var(--ink-soft);margin-top:4px}
 
-  .polaroids{position:relative;width:100%;max-width:380px;height:310px;margin:30px auto 18px}
+  .polaroids{position:relative;width:100%;max-width:330px;height:272px;margin:26px auto 18px}
   .polaroid{position:absolute;width:62%;background:var(--card);padding:9px 9px 34px;box-shadow:0 6px 18px #2b332422,0 1px 3px #2b332422}
   .polaroid img{display:block;width:100%;aspect-ratio:1.12;object-fit:cover}
   .polaroid:nth-child(1){left:0;top:18px;transform:rotate(-6deg)}
@@ -75,10 +75,13 @@
   .btn:disabled{opacity:.5;cursor:default}
 
   /* ---------- bloques ---------- */
-  .venue + .venue{margin-top:34px}
+  #venues{margin-top:30px}
+  .venue + .venue{margin-top:26px}
+  .lugar{display:inline-flex;align-items:center;gap:10px}
+  .lugar .pin{width:30px;height:30px;flex:none;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .venue h3{font-family:var(--display);font-weight:400;font-size:16px;letter-spacing:.24em;color:var(--ink-soft)}
-  .venue .name{font-family:var(--display);font-size:28px;margin:4px 0 2px}
-  .venue .btn{margin-top:14px;padding:10px 20px;font-size:15px}
+  .venue .name{font-family:var(--display);font-size:28px}
+  .venue .btn{margin-top:12px;padding:10px 20px;font-size:15px}
   .icon{width:46px;height:46px;margin:0 auto 10px;display:block}
   .gift{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0;font-size:18px}
   .copy{font-family:var(--display);font-size:13px;letter-spacing:.14em;background:none;border:1px solid var(--line);padding:3px 9px;cursor:pointer;color:var(--ink)}
@@ -168,13 +171,13 @@
   html.con-flores{--paper:#faefe3;--card:#fffaf3;--line:#2b33242e}
   html.con-flores .flor{display:block}
   html.con-flores .hero .d-cake{display:none}
-  html.con-flores .hero{padding-top:150px}
-  html.con-flores .hero .names{margin-bottom:84px}
+  html.con-flores .hero{padding-top:96px}
+  html.con-flores .hero .names{margin-bottom:26px}
   html.con-flores .fl-rita{top:-4px;left:-20px;width:104px}
   html.con-flores .fl-jazmin{top:-12px;right:-22px;width:66px;z-index:1}
   html.con-flores .d-disco{top:-8px;right:20px;width:100px;z-index:2}
   html.con-flores .d-glasses{right:-14px;left:auto;width:88px;z-index:2}
-  html.con-flores .d-rings{left:-14px;width:92px;z-index:2}
+  html.con-flores .d-rings{left:-12px;width:70px;z-index:2}
   html.con-flores .fl-ramo{right:-50px;bottom:-46px;width:158px;z-index:3}
   html.con-flores .countdown div{background:#fffaf380}
   html.con-flores .person{background:#fffaf3aa}
@@ -201,6 +204,8 @@
     main{position:relative;z-index:1}
   }
   @media (min-width: 900px) and (max-width: 1100px){ .side svg{transform:scale(.75)} }
+  #heroPlaylist{margin-top:12px}
+  #heroCta, #heroPlaylist{min-width:264px;text-align:center}
 </style>
 </head>
 <body>
@@ -235,13 +240,7 @@
       <div><b id="cd-m">–</b><span>min</span></div>
     </div>
     <a class="btn reveal" href="#rsvp" id="heroCta">Confirmar asistencia</a>
-  </section>
-
-  <!-- LUGARES -->
-  <section id="lugares" class="reveal">
-    <svg style="top:10px;right:-26px;width:104px;transform:rotate(8deg)" class="flor fl-mini fl-mrita" viewBox="0 0 84 54" aria-hidden="true"><g class="acua" transform="translate(1.2 0.8)"><path d="M18.0 43.0 C13.1 39.8 7.7 44.8 5.1 50.6 C11.4 51.1 18.4 48.9 18.0 43.0Z" fill="#9db383" fill-opacity="0.8"/><path d="M34.0 37.0 C37.8 41.4 43.8 38.0 47.5 33.3 C41.8 31.1 35.0 31.3 34.0 37.0Z" fill="#9db383" fill-opacity="0.8"/><path d="M56.0 26.0 C50.7 23.7 46.8 29.4 45.6 35.3 C51.6 34.8 57.7 31.5 56.0 26.0Z" fill="#9db383" fill-opacity="0.8"/><path d="M70.0 17.0 C73.9 21.1 78.6 17.5 81.2 12.7 C76.0 10.8 70.1 11.3 70.0 17.0Z" fill="#9db383" fill-opacity="0.8"/><path d="M44.0 22.0 C54.5 20.9 55.8 14.4 49.8 8.2 C41.2 8.2 37.5 13.7 44.0 22.0Z" fill="#d6589f" fill-opacity="0.82"/><path d="M44.0 22.0 C39.7 31.6 44.7 36.0 53.0 34.0 C57.3 26.5 54.4 20.5 44.0 22.0Z" fill="#ea8fc0" fill-opacity="0.82"/><path d="M44.0 22.0 C37.8 13.5 31.5 15.6 29.1 23.8 C33.4 31.3 40.1 31.8 44.0 22.0Z" fill="#d6589f" fill-opacity="0.82"/><circle cx="44.0" cy="22.0" r="2.0" fill="#fff7ef" fill-opacity="1"/><path d="M24.0 30.0 C29.9 36.0 34.7 33.6 35.6 26.8 C31.3 21.4 25.9 21.8 24.0 30.0Z" fill="#d6589f" fill-opacity="0.82"/><path d="M24.0 30.0 C15.8 32.1 15.5 37.4 21.0 41.6 C27.8 40.6 30.1 35.8 24.0 30.0Z" fill="#ea8fc0" fill-opacity="0.82"/><path d="M24.0 30.0 C26.3 21.9 21.8 19.0 15.4 21.6 C12.9 28.0 15.9 32.4 24.0 30.0Z" fill="#d6589f" fill-opacity="0.82"/><circle cx="24.0" cy="30.0" r="1.6" fill="#fff7ef" fill-opacity="1"/></g><g class="tinta"><path d="M4 46 C26 40 44 30 76 14" stroke-width="0.94"/><path d="M18.0 43.0 C13.1 39.8 7.7 44.8 5.1 50.6 C11.4 51.1 18.4 48.9 18.0 43.0Z" stroke-width="0.79"/><path d="M18.0 43.0 L7.6 49.1" stroke-width="0.50"/><path d="M34.0 37.0 C37.8 41.4 43.8 38.0 47.5 33.3 C41.8 31.1 35.0 31.3 34.0 37.0Z" stroke-width="0.79"/><path d="M34.0 37.0 L44.8 34.0" stroke-width="0.50"/><path d="M56.0 26.0 C50.7 23.7 46.8 29.4 45.6 35.3 C51.6 34.8 57.7 31.5 56.0 26.0Z" stroke-width="0.79"/><path d="M56.0 26.0 L47.6 33.5" stroke-width="0.50"/><path d="M70.0 17.0 C73.9 21.1 78.6 17.5 81.2 12.7 C76.0 10.8 70.1 11.3 70.0 17.0Z" stroke-width="0.79"/><path d="M70.0 17.0 L78.9 13.5" stroke-width="0.50"/><path d="M44.0 22.0 C54.5 20.9 55.8 14.4 49.8 8.2 C41.2 8.2 37.5 13.7 44.0 22.0Z" stroke-width="0.79"/><path d="M44.0 22.0 L48.3 11.9" stroke-width="0.50"/><path d="M44.0 22.0 C39.7 31.6 44.7 36.0 53.0 34.0 C57.3 26.5 54.4 20.5 44.0 22.0Z" stroke-width="0.79"/><path d="M44.0 22.0 L50.6 30.8" stroke-width="0.50"/><path d="M44.0 22.0 C37.8 13.5 31.5 15.6 29.1 23.8 C33.4 31.3 40.1 31.8 44.0 22.0Z" stroke-width="0.79"/><path d="M44.0 22.0 L33.1 23.4" stroke-width="0.50"/><circle cx="44.0" cy="22.0" r="2.0" stroke-width="0.58"/><path d="M24.0 30.0 C29.9 36.0 34.7 33.6 35.6 26.8 C31.3 21.4 25.9 21.8 24.0 30.0Z" stroke-width="0.79"/><path d="M24.0 30.0 L32.5 27.6" stroke-width="0.50"/><path d="M24.0 30.0 C15.8 32.1 15.5 37.4 21.0 41.6 C27.8 40.6 30.1 35.8 24.0 30.0Z" stroke-width="0.79"/><path d="M24.0 30.0 L21.8 38.5" stroke-width="0.50"/><path d="M24.0 30.0 C26.3 21.9 21.8 19.0 15.4 21.6 C12.9 28.0 15.9 32.4 24.0 30.0Z" stroke-width="0.79"/><path d="M24.0 30.0 L17.7 23.8" stroke-width="0.50"/><circle cx="24.0" cy="30.0" r="1.6" stroke-width="0.58"/></g></svg>
-    <svg class="icon doodle" style="position:static" viewBox="0 0 48 48"><path d="M24 44s14-13 14-25a14 14 0 1 0-28 0c0 12 14 25 14 25z"/><circle cx="24" cy="19" r="5"/></svg>
-    <div id="venues"></div>
+    <a class="btn reveal" href="#musica" id="heroPlaylist" hidden></a>
   </section>
 
   <!-- CRONOGRAMA -->
@@ -250,6 +249,9 @@
     <p class="eyebrow">EL DÍA</p>
     <h2>Cronograma</h2>
     <div class="route" id="route"></div>
+    <div id="venues"></div>
+    <svg style="bottom:4px;right:-24px;width:96px;transform:rotate(-14deg)" class="flor fl-mini fl-mrita" viewBox="0 0 84 54" aria-hidden="true"><g class="acua" transform="translate(1.2 0.8)"><path d="M18.0 43.0 C13.1 39.8 7.7 44.8 5.1 50.6 C11.4 51.1 18.4 48.9 18.0 43.0Z" fill="#9db383" fill-opacity="0.8"/><path d="M34.0 37.0 C37.8 41.4 43.8 38.0 47.5 33.3 C41.8 31.1 35.0 31.3 34.0 37.0Z" fill="#9db383" fill-opacity="0.8"/><path d="M56.0 26.0 C50.7 23.7 46.8 29.4 45.6 35.3 C51.6 34.8 57.7 31.5 56.0 26.0Z" fill="#9db383" fill-opacity="0.8"/><path d="M70.0 17.0 C73.9 21.1 78.6 17.5 81.2 12.7 C76.0 10.8 70.1 11.3 70.0 17.0Z" fill="#9db383" fill-opacity="0.8"/><path d="M44.0 22.0 C54.5 20.9 55.8 14.4 49.8 8.2 C41.2 8.2 37.5 13.7 44.0 22.0Z" fill="#d6589f" fill-opacity="0.82"/><path d="M44.0 22.0 C39.7 31.6 44.7 36.0 53.0 34.0 C57.3 26.5 54.4 20.5 44.0 22.0Z" fill="#ea8fc0" fill-opacity="0.82"/><path d="M44.0 22.0 C37.8 13.5 31.5 15.6 29.1 23.8 C33.4 31.3 40.1 31.8 44.0 22.0Z" fill="#d6589f" fill-opacity="0.82"/><circle cx="44.0" cy="22.0" r="2.0" fill="#fff7ef" fill-opacity="1"/><path d="M24.0 30.0 C29.9 36.0 34.7 33.6 35.6 26.8 C31.3 21.4 25.9 21.8 24.0 30.0Z" fill="#d6589f" fill-opacity="0.82"/><path d="M24.0 30.0 C15.8 32.1 15.5 37.4 21.0 41.6 C27.8 40.6 30.1 35.8 24.0 30.0Z" fill="#ea8fc0" fill-opacity="0.82"/><path d="M24.0 30.0 C26.3 21.9 21.8 19.0 15.4 21.6 C12.9 28.0 15.9 32.4 24.0 30.0Z" fill="#d6589f" fill-opacity="0.82"/><circle cx="24.0" cy="30.0" r="1.6" fill="#fff7ef" fill-opacity="1"/></g><g class="tinta"><path d="M4 46 C26 40 44 30 76 14" stroke-width="0.94"/><path d="M18.0 43.0 C13.1 39.8 7.7 44.8 5.1 50.6 C11.4 51.1 18.4 48.9 18.0 43.0Z" stroke-width="0.79"/><path d="M18.0 43.0 L7.6 49.1" stroke-width="0.50"/><path d="M34.0 37.0 C37.8 41.4 43.8 38.0 47.5 33.3 C41.8 31.1 35.0 31.3 34.0 37.0Z" stroke-width="0.79"/><path d="M34.0 37.0 L44.8 34.0" stroke-width="0.50"/><path d="M56.0 26.0 C50.7 23.7 46.8 29.4 45.6 35.3 C51.6 34.8 57.7 31.5 56.0 26.0Z" stroke-width="0.79"/><path d="M56.0 26.0 L47.6 33.5" stroke-width="0.50"/><path d="M70.0 17.0 C73.9 21.1 78.6 17.5 81.2 12.7 C76.0 10.8 70.1 11.3 70.0 17.0Z" stroke-width="0.79"/><path d="M70.0 17.0 L78.9 13.5" stroke-width="0.50"/><path d="M44.0 22.0 C54.5 20.9 55.8 14.4 49.8 8.2 C41.2 8.2 37.5 13.7 44.0 22.0Z" stroke-width="0.79"/><path d="M44.0 22.0 L48.3 11.9" stroke-width="0.50"/><path d="M44.0 22.0 C39.7 31.6 44.7 36.0 53.0 34.0 C57.3 26.5 54.4 20.5 44.0 22.0Z" stroke-width="0.79"/><path d="M44.0 22.0 L50.6 30.8" stroke-width="0.50"/><path d="M44.0 22.0 C37.8 13.5 31.5 15.6 29.1 23.8 C33.4 31.3 40.1 31.8 44.0 22.0Z" stroke-width="0.79"/><path d="M44.0 22.0 L33.1 23.4" stroke-width="0.50"/><circle cx="44.0" cy="22.0" r="2.0" stroke-width="0.58"/><path d="M24.0 30.0 C29.9 36.0 34.7 33.6 35.6 26.8 C31.3 21.4 25.9 21.8 24.0 30.0Z" stroke-width="0.79"/><path d="M24.0 30.0 L32.5 27.6" stroke-width="0.50"/><path d="M24.0 30.0 C15.8 32.1 15.5 37.4 21.0 41.6 C27.8 40.6 30.1 35.8 24.0 30.0Z" stroke-width="0.79"/><path d="M24.0 30.0 L21.8 38.5" stroke-width="0.50"/><path d="M24.0 30.0 C26.3 21.9 21.8 19.0 15.4 21.6 C12.9 28.0 15.9 32.4 24.0 30.0Z" stroke-width="0.79"/><path d="M24.0 30.0 L17.7 23.8" stroke-width="0.50"/><circle cx="24.0" cy="30.0" r="1.6" stroke-width="0.58"/></g></svg>
+
   </section>
 
   <!-- VESTIMENTA -->
@@ -264,8 +266,7 @@
       <path class="fill" d="M123 58l3 18c5 4 11 4 16 0l3-18 2 1-2 19-1 20 20 78h-62l20-78-1-20-2-19z"/>
       <g class="det"><path d="M125 98h18"/><path d="M137 100l-6 76"/></g>
     </svg>
-    <h2>Vestimenta</h2>
-    <p id="dressText"></p>
+    <h2 id="dressTitle">Vestimenta</h2>
     <p class="dress-note" id="dressNote"></p>
   </section>
 
@@ -324,18 +325,20 @@
   document.title = `${C.novia} & ${C.novio} · ¡Nos casamos!`;
   $('#dateText').textContent = C.fechaTexto;
   $('#heroPlace').textContent = `${C.fiesta.hora.replace(' h',' hs')} · ${C.fiesta.lugar}`;
-  $('#dressText').textContent = C.vestimenta;
+  $('#dressTitle').textContent = C.vestimenta ? `Vestimenta ${C.vestimenta.toLowerCase()}` : 'Vestimenta';
   if (C.vestimentaNota) $('#dressNote').textContent = C.vestimentaNota; else $('#dressNote').remove();
   $('#sig').textContent = `${C.novia} & ${C.novio} · ${C.fechaTexto}`;
   if (C.frase){ $('#quote').textContent = `«${C.frase}»`; $('#quoteAuthor').textContent = C.fraseAutor||''; }
 
   const venues = $('#venues');
-  [C.ceremonia, C.fiesta].filter(Boolean).forEach(v => {
-    const d = el('div',{class:'venue'},
-      el('h3',{text:(v.titulo||'').toUpperCase()}),
-      el('p',{class:'name',text:v.lugar}));
+  const PIN = '<svg class="pin" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s14-13 14-25a14 14 0 1 0-28 0c0 12 14 25 14 25z"/><circle cx="24" cy="19" r="5"/></svg>';
+  const lugares = [C.ceremonia, C.fiesta].filter(Boolean);
+  lugares.forEach(v => {
+    const fila = el('div',{class:'lugar'}); fila.innerHTML = PIN; fila.append(el('span',{class:'name',text:v.lugar}));
+    const d = el('div',{class:'venue'});
+    if (lugares.length > 1) d.append(el('h3',{text:`${(v.titulo||'').toUpperCase()} · ${v.hora||''}`}));
+    d.append(fila);
     if (v.direccion) d.append(el('p',{class:'small',text:v.direccion}));
-    d.append(el('p',{class:'small',text:v.hora}));
     if (v.mapa) d.append(el('a',{class:'btn ghost',href:v.mapa,target:'_blank',rel:'noopener',text:'Ver en el mapa'}));
     venues.append(d);
   });
@@ -352,7 +355,7 @@
     if (!document.documentElement.classList.contains('con-flores')) return;
     const r = document.querySelector('.hero .d-rings'), d = $('#dateText');
     const c = document.querySelector('.hero .d-glasses'), n = document.querySelector('.hero .names');
-    if (r && n) r.style.top = (n.offsetTop + n.offsetHeight + 2) + "px";      // entre LUCAS y la fecha
+    if (r && n) r.style.top = (n.offsetTop + n.offsetHeight - r.getBoundingClientRect().height - 4) + "px";   // a la altura de Lucas
     if (c && n) c.style.top = (n.offsetTop - 18) + "px";                      // al lado de AGUS
   }
   ubicarAnillos(); addEventListener('resize', ubicarAnillos);
@@ -385,6 +388,14 @@
       R.splice(4, 1, ['framo',58,56,120,-6]);
     }
     pone(document.querySelector('.side.l'), L); pone(document.querySelector('.side.r'), R);
+  })();
+
+  // ---------- botón de la playlist en la portada ----------
+  (function(){
+    const b = $('#heroPlaylist'); if (!b) return;
+    b.textContent = C.botonPlaylist || `Playlist ${C.novio} & ${C.novia}`;
+    // se muestra solo si existe la sección "Pedí una canción"
+    setTimeout(() => { if (document.getElementById('musica')) b.hidden = false; else b.remove(); }, 0);
   })();
 
   // ---------- cronograma (recorrido punteado) ----------

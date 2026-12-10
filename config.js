@@ -54,6 +54,8 @@ window.CONFIG = {
   spotifyPlaylistId: "0bi8R6YkS9Aj38BFCPfk5i",
   // Buscador para que los invitados agreguen temas directo (necesita configurar Spotify en Vercel).
   buscadorSpotify: true,
+  // Texto del botón de la portada que lleva a "Pedí una canción"
+  botonPlaylist: "Playlist Lucas & Agus",
   // Plan B si no configurás el buscador: link de "Invitar colaboradores" de la playlist ("" para ocultar).
   playlist: "",
 
