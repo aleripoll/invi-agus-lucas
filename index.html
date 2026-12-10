@@ -554,6 +554,18 @@
     return r.json();
   }
 
+  const TXT_DEF = {
+    titulo:'Confirmar asistencia', sinLink:'Para confirmar, abrí el link personal que te enviamos por WhatsApp.',
+    saludo:'¡Hola, {nombres}!', paraUno:'Este link es para vos.', paraVarios:'Este link es para {cantidad} personas. Contanos por cada una si viene.',
+    principalSi:'Voy', principalNo:'No puedo ir',
+    acompPregunta:'¿{nombre} viene?', acompSi:'Sí, viene', acompNo:'No puede venir',
+    comidaPrincipal:'¿Algún requisito alimenticio?', comidaAcomp:'¿{nombre} tiene algún requisito alimenticio?',
+    comidaAyuda:'Para avisarle a la cocina.', comidaNinguno:'Ninguno', comidaOtra:'Contanos cuál (alergias, etc.)',
+    mensaje:'Mensaje para los novios (opcional)', enviar:'Enviar respuesta',
+    graciasVienen:'¡Qué alegría que vengan!', graciasNoVienen:'¡Gracias por avisarnos!',
+    cierreVienen:'¡Los esperamos!', cierreNoVienen:'Los vamos a extrañar.', corregir:'Corregir la respuesta'
+  };
+  const T = (k, v={}) => String((C.textosConfirmacion||{})[k] ?? TXT_DEF[k]).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
   const box = $('#rsvpBox');
   let inv = null;
   const apodo = p => p.apodo || p.nombre.split(' ')[0];
@@ -567,8 +579,8 @@
   function showNoCode(){
     $('#heroCta').remove();
     box.replaceChildren(
-      el('h2',{text:'Confirmar asistencia'}),
-      el('p',{class:'small',text:'Para confirmar, abrí el link personal que te enviamos por WhatsApp.'}));
+      el('h2',{text:T('titulo')}),
+      el('p',{class:'small',text:T('sinLink')}));
   }
 
   function showDone(){
@@ -577,12 +589,12 @@
     inv.personas.forEach(p => ul.append(el('li',{}, el('span',{text:p.nombre}),
       el('span',{text: p.asiste ? 'Viene' + (p.dieta && p.dieta!=='De todo' ? ' · '+(p.dieta==='Otra' ? (p.dieta_otra||'Otra') : p.dieta) : '') : 'No viene'}))));
     box.replaceChildren(el('div',{class:'done'},
-      el('p',{class:'big',text: vienen.length ? '¡Qué alegría que vengan!' : '¡Gracias por avisarnos!'}),
+      el('p',{class:'big',text: vienen.length ? T('graciasVienen') : T('graciasNoVienen')}),
       ul,
-      el('p',{class:'small',text: vienen.length ? '¡Los esperamos!' : 'Los vamos a extrañar.'}),
+      el('p',{class:'small',text: vienen.length ? T('cierreVienen') : T('cierreNoVienen')}),
       el('p',{class:'small',text:`${C.novia} y ${C.novio} ♥`})));
     const pl = playlistLink(); if (pl && vienen.length) box.append(el('div',{},pl));
-    const b = el('button',{class:'btn ghost',type:'button',text:'Corregir la respuesta'});
+    const b = el('button',{class:'btn ghost',type:'button',text:T('corregir')});
     b.onclick = showForm; box.append(el('div',{},b));
   }
 
@@ -608,15 +620,15 @@
 
       const yo = !!p.principal;   // el principal responde en primera persona; los +1, en tercera
       const opts = el('div',{class:'opts',role:'radiogroup','aria-label': yo ? '¿Venís?' : `¿${n} viene?`},
-          radio(k+'a','si', yo ? 'Voy' : 'Sí, viene', p.asiste===true),
-          radio(k+'a','no', yo ? 'No puedo ir' : 'No puede venir', p.asiste===false));
-      const qa = yo ? el('div',{}, opts) : el('div',{}, el('p',{class:'q',text:`¿${n} viene?`}), opts);
+          radio(k+'a','si', yo ? T('principalSi') : T('acompSi'), p.asiste===true),
+          radio(k+'a','no', yo ? T('principalNo') : T('acompNo'), p.asiste===false));
+      const qa = yo ? el('div',{}, opts) : el('div',{}, el('p',{class:'q',text:T('acompPregunta',{nombre:n})}), opts);
       const dietOpts = el('div',{class:'opts two'});
-      DIETAS.forEach((d,i) => dietOpts.append(radio(k+'d', d, d==='De todo' ? 'Ninguno' : d, (p.dieta||'De todo')===d, i===DIETAS.length-1?'wide':'')));
-      const otra = el('input',{type:'text',maxlength:'300',placeholder:'Contanos cuál (alergias, etc.)'});
+      DIETAS.forEach((d,i) => dietOpts.append(radio(k+'d', d, d==='De todo' ? T('comidaNinguno') : d, (p.dieta||'De todo')===d, i===DIETAS.length-1?'wide':'')));
+      const otra = el('input',{type:'text',maxlength:'300',placeholder:T('comidaOtra')});
       otra.value = p.dieta_otra||''; otra.className='otra';
-      const qd = el('div',{class:'diet'}, el('p',{class:'q',text: yo ? '¿Algún requisito alimenticio?' : `¿${n} tiene algún requisito alimenticio?`}),
-        el('p',{class:'hint',text:'Para avisarle a la cocina.'}), dietOpts, otra);
+      const qd = el('div',{class:'diet'}, el('p',{class:'q',text: yo ? T('comidaPrincipal') : T('comidaAcomp',{nombre:n})}),
+        el('p',{class:'hint',text:T('comidaAyuda')}), dietOpts, otra);
       card.append(qa, qd);
 
       const sync = () => {
@@ -629,9 +641,9 @@
 
     const msj = el('textarea',{id:'msj',maxlength:'1000'}); msj.value = inv.mensaje||'';
     f.append(el('div',{class:'extra'},
-      el('div',{}, el('label',{class:'q',for:'msj',text:'Mensaje para los novios (opcional)'}), msj)));
+      el('div',{}, el('label',{class:'q',for:'msj',text:T('mensaje')}), msj)));
 
-    const btn = el('button',{class:'btn',type:'submit',text:'Enviar respuesta'});
+    const btn = el('button',{class:'btn',type:'submit',text:T('enviar')});
     const msg = el('p',{class:'msg',role:'status'});
     f.append(btn, msg);
 
@@ -658,9 +670,9 @@
     };
 
     box.replaceChildren(
-      el('p',{class:'eyebrow',text:'CONFIRMAR ASISTENCIA'}),
-      el('p',{class:'hello',text:`¡Hola, ${saludo()}!`}),
-      el('p',{class:'small',text: solo ? 'Este link es para vos.' : `Este link es para ${inv.personas.length} personas. Contanos por cada una si viene.`}));
+      el('p',{class:'eyebrow',text:T('titulo').toUpperCase()}),
+      el('p',{class:'hello',text:T('saludo',{nombres:saludo()})}),
+      el('p',{class:'small',text: solo ? T('paraUno') : T('paraVarios',{cantidad:inv.personas.length})}));
     if (C.confirmarHasta) box.append(el('p',{class:'small',text:C.confirmarHasta}));
     box.append(f);
   }

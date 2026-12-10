@@ -38,15 +38,42 @@ window.CONFIG = {
     "Banco USD 0000000 / Nombre Apellido"
   ],
 
+  // Textos de "Confirmar asistencia". Cambiá solo lo que está entre comillas.
+  // {nombres}, {nombre} y {cantidad} se completan solos con los datos de cada invitación.
+  textosConfirmacion: {
+    titulo: "Confirmar asistencia",
+    sinLink: "Para confirmar, abrí el link personal que te enviamos por WhatsApp.",
+    saludo: "¡Hola, {nombres}!",
+    paraUno: "Este link es para vos.",
+    paraVarios: "Este link es para {cantidad} personas. Contanos por cada una si viene.",
+    principalSi: "Voy",                       // invitado principal
+    principalNo: "No puedo ir",
+    acompPregunta: "¿{nombre} viene?",        // +1
+    acompSi: "Sí, viene",
+    acompNo: "No puede venir",
+    comidaPrincipal: "¿Algún requisito alimenticio?",
+    comidaAcomp: "¿{nombre} tiene algún requisito alimenticio?",
+    comidaAyuda: "Para avisarle a la cocina.",
+    comidaNinguno: "Ninguno",
+    comidaOtra: "Contanos cuál (alergias, etc.)",
+    mensaje: "Mensaje para los novios (opcional)",
+    enviar: "Enviar respuesta",
+    graciasVienen: "¡Qué alegría que vengan!",
+    graciasNoVienen: "¡Gracias por avisarnos!",
+    cierreVienen: "¡Los esperamos!",
+    cierreNoVienen: "Los vamos a extrañar.",
+    corregir: "Corregir la respuesta"
+  },
+
   // Fecha límite para confirmar (texto libre, "" para ocultar)
-  confirmarHasta: "Por favor confirmar antes del 20 de febrero",
+  confirmarHasta: "Confirmá antes del 20 de febrero",
 
   // Cronograma: solo los momentos que quieras mostrar (ideal hasta 4).
   // icono: copas, anillos, disco, torta, botella o ramo (dibujos del save the date). También: cena, baile, luna.
   cronograma: [
     { hora: "17:00", titulo: "Bienvenida", icono: "copas",   texto: "Te esperamos para empezar a celebrar." },
     { hora: "17:30", titulo: "Ceremonia",  icono: "anillos", texto: "Empieza puntual: no te pierdas el sí." },
-    { hora: "03:00", titulo: "Cierre",     icono: "disco",    texto: "Nos despedimos ♡." }
+    { hora: "03:00", titulo: "Cierre",     icono: "disco",    texto: "Nos despedimos con el corazón lleno." }   // ← poné la hora real de cierre
   ],
 
   // ---- Spotify (ver LEEME.md)
