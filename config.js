@@ -65,6 +65,9 @@ window.CONFIG = {
     corregir: "Corregir la respuesta"
   },
 
+  // Mensaje que se arma al tocar "WhatsApp" en el panel. {nombres} y {link} se completan solos.
+  mensajeWhatsApp: "¡Hola {nombres}! Nos casamos y queremos que estén. Acá está la invitación para confirmar: {link}",
+  
   // Fecha límite para confirmar (texto libre, "" para ocultar)
   confirmarHasta: "Por favor confirmar antes del 20 de febrero",
 
